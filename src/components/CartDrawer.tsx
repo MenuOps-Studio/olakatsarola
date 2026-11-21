@@ -159,15 +159,18 @@ export function CartDrawer() {
       localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
       window.dispatchEvent(new Event("scaneat_new_order_added"));
 
-      if (payment === "card") {
+     if (payment === "card") {
         setStep("redirect");
         const { data: vivaData, error: vivaError } = await supabase.functions.invoke('create-viva-order', {
-          body: { amount: total, customerName: name, customerEmail: "", orderNotes: `Παραγγελία #${newOrder.id}\n${phone}` }
+          body: { orderId: newOrder.id }
         });
-        if (vivaError || !vivaData?.orderCode) throw new Error("Αποτυχία δημιουργίας πληρωμής Viva Wallet.");
-        window.location.href = `https://demo.vivapayments.com/web/checkout?ref=${vivaData.orderCode}`;
-        return; 
+        if (vivaError || !vivaData?.checkoutUrl) {
+          throw new Error(vivaData?.error || "Αποτυχία δημιουργίας πληρωμής Viva Wallet.");
+        }
+        window.location.href = vivaData.checkoutUrl;
+        return;
       }
+
       setTrackingId(newOrder.id);
       setOrderStatus(newOrder.prep_status);
       clear();
