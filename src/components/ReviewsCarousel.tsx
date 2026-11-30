@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
-const GOOGLE_REVIEW_LINK = "https://www.google.com/search?sca_esv=1d561ae65d03ae5d&sxsrf=AKL5yDig17DP-RoNvPN6g5iv3O6CFF9d_g:1794531425512&q=%CE%BF%CE%BB%CE%B1+%CE%BA%CE%B1%CF%84%CF%83%CE%B1%CF%81%CE%BF%CE%BB%CE%B1&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c8WmFWxcTgtE3w8fpCeM_apdls4j8TLH88Gy8xV4FcbyZtPW7BoiO4V_XWXFaZryWz9LDm0%3D&uds=AE2AFgYS-PrrP9togVIC8vPs1lwpkY4rv3tOpNBvxKhP0HKOOyi6r899UI3WtzIA7Weyt3WQFG8_RI9r2FGWnQg6GaZY7qXgMT04L2LdmhGqbBIII6N-_ni_Pt1-tnV2piRWHXkNwIie&sa=X&sqi=2&ved=2ahUKEwihqZ_B3oOYAxVA9LsIHdFEO40Q3PALegQINhAE&biw=1536&bih=695&dpr=1.25";
+const GOOGLE_REVIEW_LINK = "https://g.page/r/CQGjOh_2adN8EBM/review"
 
 export function ReviewsCarousel() {
   const { lang } = useI18n();

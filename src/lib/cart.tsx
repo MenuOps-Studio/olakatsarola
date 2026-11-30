@@ -15,8 +15,8 @@ export type CartLine = {
 // Οι 2 ζώνες διανομής
 export type DeliveryZone = "inner" | "outer";
 export const DELIVERY_FEES = {
-  inner: 0.70,
-  outer: 1.20,
+  inner: 0.7,
+  outer: 1.4,
 };
 
 type CartCtx = {

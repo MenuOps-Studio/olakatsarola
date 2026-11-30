@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps,
+  Outlet, Link, createRootRouteWithContext, useRouter, useLocation, HeadContent, Scripts, type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +13,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { Toaster } from "@/components/ui/sonner";
 import { LiveTracker } from "@/components/LiveTracker";
 import { I18nProvider, useI18n } from "@/lib/i18n"; 
+
 
 function NotFoundComponent() {
   return (
@@ -145,6 +146,11 @@ function LanguageSwitcher() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useLocation();
+  const hideLiveTracker =
+  location.pathname.startsWith("/success") ||
+  location.pathname.startsWith("/payment-failed");
+
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
@@ -155,7 +161,7 @@ function RootComponent() {
             <SiteFooter />
           </div>
           <CartDrawer />
-          <LiveTracker />
+          {!hideLiveTracker && <LiveTracker />}
           <Toaster position="top-center" />
         </CartProvider>
       </I18nProvider>

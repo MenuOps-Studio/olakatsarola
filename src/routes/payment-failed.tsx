@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { XCircle, ShoppingBag, Phone, ArrowLeft } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
@@ -18,10 +19,28 @@ function PaymentFailedPage() {
   const { lang } = useI18n();
   const { setOpen } = useCart();
 
+  useEffect(() => {
+    const failedOrderId = localStorage.getItem("lastOrderId");
+    if (!failedOrderId) return;
+
+    const failedIdNum = Number(failedOrderId);
+    const savedOrders = localStorage.getItem("scaneat_active_orders");
+
+    if (savedOrders) {
+      try {
+        const list: number[] = JSON.parse(savedOrders);
+        const cleaned = list.filter((id) => id !== failedIdNum);
+        localStorage.setItem("scaneat_active_orders", JSON.stringify(cleaned));
+      } catch {}
+    }
+
+    localStorage.removeItem("lastOrderId");
+  }, []);
+
   const t = {
     el: {
       title: "Η πληρωμή δεν ολοκληρώθηκε",
-      desc: "Παρουσιάστηκε κάποιο πρόβλημα κατά τη συναλλαγή με το Viva Wallet ή η πληρωμή ακυρώθηκε. Δεν έχει γίνει καμία χρέωση στην κάρτα σας.",
+      desc: "Παρουσιάστηκε κάποιο πρόβλημα κατά τη συναλλαγή με το Viva.com ή η πληρωμή ακυρώθηκε. Δεν έχει γίνει καμία χρέωση στην κάρτα σας.",
       hint: "Μπορείτε να δοκιμάσετε ξανά από το καλάθι σας ή να επιλέξετε πληρωμή με αντικαταβολή.",
       retryBtn: "Επιστροφή στο Καλάθι",
       menuBtn: "Πίσω στο Μενού",
@@ -29,7 +48,7 @@ function PaymentFailedPage() {
     },
     en: {
       title: "Payment Failed",
-      desc: "There was a problem processing your Viva Wallet transaction, or the payment was cancelled. Your card has not been charged.",
+      desc: "There was a problem processing your Viva.com transaction, or the payment was cancelled. Your card has not been charged.",
       hint: "You can try again from your cart or choose Cash on Delivery.",
       retryBtn: "Return to Cart",
       menuBtn: "Back to Menu",
@@ -37,7 +56,7 @@ function PaymentFailedPage() {
     },
     bg: {
       title: "Плащането не беше завършено",
-      desc: "Възникна проблем при транзакцията с Viva Wallet или плащането беше отменено. Картата ви не е таксувана.",
+      desc: "Възникна проблем при транзакцията с Viva.com или плащането беше отменено. Картата ви не е таксувана.",
       hint: "Можете да опитате отново от количката си или да изберете наложен платеж.",
       retryBtn: "Обратно към количката",
       menuBtn: "Обратно към менюто",
@@ -45,7 +64,7 @@ function PaymentFailedPage() {
     },
   }[lang] || {
     title: "Η πληρωμή δεν ολοκληρώθηκε",
-    desc: "Παρουσιάστηκε κάποιο πρόβλημα κατά τη συναλλαγή με το Viva Wallet ή η πληρωμή ακυρώθηκε. Δεν έχει γίνει καμία χρέωση στην κάρτα σας.",
+    desc: "Παρουσιάστηκε κάποιο πρόβλημα κατά τη συναλλαγή με το Viva.com ή η πληρωμή ακυρώθηκε. Δεν έχει γίνει καμία χρέωση στην κάρτα σας.",
     hint: "Μπορείτε να δοκιμάσετε ξανά από το καλάθι σας ή να επιλέξετε πληρωμή με αντικαταβολή.",
     retryBtn: "Επιστροφή στο Καλάθι",
     menuBtn: "Πίσω στο Μενού",

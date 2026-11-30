@@ -9,6 +9,7 @@ type OrderStatus = "WAITING" | "PREPARING" | "READY" | "COMPLETED" | "CANCELLED"
 
 interface TrackedOrder {
   id: number;
+  daily_order_number?: number | null;
   status: OrderStatus;
 }
 
@@ -56,7 +57,7 @@ export function LiveTracker() {
 
       const { data, error } = await supabase
         .from("orders")
-        .select("id, prep_status")
+        .select("id, daily_order_number, prep_status, payment_method, payment_status")
         .in("id", activeIds);
 
       if (error) {
@@ -66,8 +67,17 @@ export function LiveTracker() {
 
       if (data) {
         const pending = data
-          .filter((o) => o.prep_status !== "CANCELLED" && o.prep_status !== "COMPLETED")
-          .map((o) => ({ id: o.id, status: o.prep_status as OrderStatus }));
+          .filter(
+            (o) =>
+              o.prep_status !== "CANCELLED" &&
+              o.prep_status !== "COMPLETED" &&
+              !(o.payment_method === "CARD" && o.payment_status !== "PAID")
+          )
+          .map((o) => ({
+            id: o.id,
+            daily_order_number: o.daily_order_number,
+            status: o.prep_status as OrderStatus,
+          }));
         
         setOrders(pending);
         localStorage.setItem("scaneat_active_orders", JSON.stringify(pending.map(o => o.id)));
@@ -88,17 +98,18 @@ export function LiveTracker() {
           { event: 'UPDATE', schema: 'public', table: 'orders' },
           (payload) => {
             const updatedOrder = payload.new;
+            const newStatus = updatedOrder['prep_status'] as OrderStatus;
+            const updatedId = updatedOrder['id'] as number;
+
             setOrders((prev) => {
-              const newStatus = updatedOrder.prep_status as OrderStatus;
-              
               if (newStatus === "COMPLETED" || newStatus === "CANCELLED") {
-                const updatedList = prev.filter(o => o.id !== updatedOrder.id);
+                const updatedList = prev.filter(o => o.id !== updatedId);
                 localStorage.setItem("scaneat_active_orders", JSON.stringify(updatedList.map(o => o.id)));
                 return updatedList;
               }
 
               return prev.map(o => 
-                o.id === updatedOrder.id 
+                o.id === updatedId 
                   ? { ...o, status: newStatus } 
                   : o
               );
@@ -161,7 +172,7 @@ export function LiveTracker() {
                     onClick={() => {
                       // Στέλνουμε σήμα στο CartDrawer να ανοίξει αυτή την παραγγελία
                       window.dispatchEvent(new CustomEvent("scaneat_open_tracking", { 
-                        detail: { orderId: order.id, status: order.status } 
+                        detail: { orderId: order.id, status: order.status, dailyOrderNumber: order.daily_order_number } 
                       }));
                       setIsOpen(false); // Κλείνουμε το μικρό popup
                     }}
@@ -171,7 +182,7 @@ export function LiveTracker() {
                        <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground font-medium">Παραγγελία #{order.id}</p>
+                      <p className="text-xs text-muted-foreground font-medium">Παραγγελία #{order.daily_order_number || order.id}</p>
                       <p className={`text-sm font-bold ${display.color}`}>{display.text}</p>
                     </div>
                   </div>

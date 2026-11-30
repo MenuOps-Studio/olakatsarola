@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n";
 
 type Step = "cart" | "checkout" | "redirect" | "tracking";
 
-const GOOGLE_REVIEW_LINK = "https://www.google.com/search?sca_esv=1d561ae65d03ae5d&sxsrf=AKL5yDig17DP-RoNvPN6g5iv3O6CFF9d_g:1794531425512&q=%CE%BF%CE%BB%CE%B1+%CE%BA%CE%B1%CF%84%CF%83%CE%B1%CF%81%CE%BF%CE%BB%CE%B1&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c8WmFWxcTgtE3w8fpCeM_apdls4j8TLH88Gy8xV4FcbyZtPW7BoiO4V_XWXFaZryWz9LDm0%3D&uds=AE2AFgYS-PrrP9togVIC8vPs1lwpkY4rv3tOpNBvxKhP0HKOOyi6r899UI3WtzIA7Weyt3WQFG8_RI9r2FGWnQg6GaZY7qXgMT04L2LdmhGqbBIII6N-_ni_Pt1-tnV2piRWHXkNwIie&sa=X&sqi=2&ved=2ahUKEwihqZ_B3oOYAxVA9LsIHdFEO40Q3PALegQINhAE&biw=1536&bih=695&dpr=1.25";
+const GOOGLE_REVIEW_LINK = "https://g.page/r/CQGjOh_2adN8EBM/review";
 
 const drawerTranslations = {
   el: {
@@ -63,6 +63,7 @@ export function CartDrawer() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingLine, setEditingLine] = useState<CartLine | null>(null);
   const [trackingId, setTrackingId] = useState<number | null>(null);
+  const [trackingDisplayNum, setTrackingDisplayNum] = useState<number | null>(null);
   const [orderStatus, setOrderStatus] = useState<string>("WAITING");
   const [ingredientDataMap, setIngredientDataMap] = useState<Record<string, any>>({});
 
@@ -81,6 +82,7 @@ export function CartDrawer() {
   useEffect(() => {
     const handleOpenTracking = (e: any) => {
       setTrackingId(e.detail.orderId);
+      setTrackingDisplayNum(e.detail.dailyOrderNumber || null);
       setOrderStatus(e.detail.status);
       setStep("tracking");
       setOpen(true);
@@ -96,6 +98,19 @@ export function CartDrawer() {
 
   useEffect(() => {
     if (!trackingId) return;
+
+    supabase
+      .from('orders')
+      .select('daily_order_number, prep_status')
+      .eq('id', trackingId)
+      .single()
+      .then(({ data }) => {
+        if (data) {
+          setTrackingDisplayNum(data.daily_order_number || trackingId);
+          if (data.prep_status) setOrderStatus(data.prep_status);
+        }
+      });
+
     const channel = supabase
       .channel(`order-tracking-${trackingId}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: `id=eq.${trackingId}` },
@@ -147,7 +162,7 @@ export function CartDrawer() {
         payment_status: payment === "card" ? "PENDING" : "UNPAID",
         prep_status: "WAITING", 
         created_at: new Date().toISOString()
-      }).select("id, prep_status").single();
+      }).select("id, daily_order_number, prep_status").single();
 
       if (error) throw error;
       localStorage.setItem('lastOrderId', newOrder.id.toString());
@@ -172,6 +187,7 @@ export function CartDrawer() {
       }
 
       setTrackingId(newOrder.id);
+      setTrackingDisplayNum(newOrder.daily_order_number || newOrder.id);
       setOrderStatus(newOrder.prep_status);
       clear();
       setStep("tracking");
@@ -354,7 +370,7 @@ export function CartDrawer() {
                 <div className="flex flex-1 flex-col bg-card px-6 py-8 overflow-y-auto">
                   <div className="text-center mb-10">
                     <p className="font-display text-2xl font-bold text-ink">{t('orderSent')}</p>
-                    <p className="text-sm text-muted-foreground mt-2">{t('trackNum')}: #{trackingId}</p>
+                    <p className="text-sm text-muted-foreground mt-2">{t('trackNum')}: #{trackingDisplayNum || trackingId}</p>
                   </div>
                   {orderStatus === "CANCELLED" ? (
                     <div className="flex flex-col items-center justify-center p-6 bg-red-50 rounded-2xl border border-red-100 text-center">
