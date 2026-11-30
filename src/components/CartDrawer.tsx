@@ -96,6 +96,18 @@ export function CartDrawer() {
     setTimeout(() => { if (step !== "tracking") setStep("cart"); }, 300);
   };
 
+  // Αν ο πελάτης γυρίσει με Back από τη Viva (bfcache), ξεκολλάει από την οθόνη "redirect"
+  useEffect(() => {
+    const handlePageShow = () => {
+      if (step === "redirect") {
+        setStep("cart");
+        setIsSubmitting(false);
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, [step]);
+
   useEffect(() => {
     if (!trackingId) return;
 
@@ -165,26 +177,31 @@ export function CartDrawer() {
       }).select("id, daily_order_number, prep_status").single();
 
       if (error) throw error;
-      localStorage.setItem('lastOrderId', newOrder.id.toString());
-      
-      const savedOrders = localStorage.getItem("scaneat_active_orders");
-      let activeList = [];
-      if (savedOrders) { try { activeList = JSON.parse(savedOrders); } catch (e) { activeList = []; } }
-      activeList.push(newOrder.id);
-      localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
-      window.dispatchEvent(new Event("scaneat_new_order_added"));
+      localStorage.setItem("lastOrderId", newOrder.id.toString());
 
-     if (payment === "card") {
+      if (payment === "card") {
         setStep("redirect");
-        const { data: vivaData, error: vivaError } = await supabase.functions.invoke('create-viva-order', {
-          body: { orderId: newOrder.id }
+        const { data: vivaData, error: vivaError } = await supabase.functions.invoke("create-viva-order", {
+          body: { orderId: newOrder.id },
         });
         if (vivaError || !vivaData?.checkoutUrl) {
-          throw new Error(vivaData?.error || "Αποτυχία δημιουργίας πληρωμής Viva Wallet.");
+          throw new Error(vivaData?.error || "Αποτυχία δημιουργίας πληρωμής Viva.com.");
         }
+        // Σημειώνουμε ότι ο πελάτης έφυγε για Viva (τα προϊόντα ΜΕΝΟΥΝ στο καλάθι)
+        sessionStorage.setItem("viva_pending_order_id", newOrder.id.toString());
         window.location.href = vivaData.checkoutUrl;
         return;
       }
+
+      // ΜΟΝΟ για αντικαταβολή (μετρητά) μπαίνει αμέσως στο LiveTracker
+      const savedOrders = localStorage.getItem("scaneat_active_orders");
+      let activeList: number[] = [];
+      if (savedOrders) {
+        try { activeList = JSON.parse(savedOrders); } catch (e) { activeList = []; }
+      }
+      if (!activeList.includes(newOrder.id)) activeList.push(newOrder.id);
+      localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
+      window.dispatchEvent(new Event("scaneat_new_order_added"));
 
       setTrackingId(newOrder.id);
       setTrackingDisplayNum(newOrder.daily_order_number || newOrder.id);
