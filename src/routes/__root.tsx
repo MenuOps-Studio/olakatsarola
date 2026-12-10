@@ -163,9 +163,9 @@ function VivaReturnGuard() {
       if (!pendingId) return;
 
       const { data } = await supabase
-        .from("orders")
+        .from("order_tracking")
         .select("payment_status")
-        .eq("id", Number(pendingId))
+        .eq("order_id", Number(pendingId))
         .single();
 
       if (data?.payment_status === "PAID") {

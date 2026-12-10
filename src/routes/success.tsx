@@ -156,14 +156,14 @@ function SuccessPage() {
     // 3. Αρχική φόρτωση της κατάστασης (prep_status)
     const fetchStatus = async () => {
       const { data } = await supabase
-        .from("orders")
-        .select("id, daily_order_number, prep_status")
-        .eq("id", parsedId)
+        .from("order_tracking")
+        .select("order_id, daily_order_number, prep_status")
+        .eq("order_id", parsedId)
         .single();
 
       if (data) {
         setRawStatus(data.prep_status || "WAITING");
-        setDisplayNumber(data.daily_order_number || data.id);
+        setDisplayNumber(data.daily_order_number || data.order_id);
       } else {
         setRawStatus("NOT_FOUND");
       }
@@ -179,8 +179,8 @@ function SuccessPage() {
         {
           event: "UPDATE",
           schema: "public",
-          table: "orders",
-          filter: `id=eq.${parsedId}`,
+          table: "order_tracking",
+          filter: `order_id=eq.${parsedId}`,
         },
         (payload) => {
           if (payload.new?.['prep_status']) {
@@ -189,7 +189,6 @@ function SuccessPage() {
         }
       )
       .subscribe();
-
     return () => {
       supabase.removeChannel(subscription);
     };

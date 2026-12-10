@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { XCircle, ShoppingBag, Phone, ArrowLeft } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
-import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/payment-failed")({
   head: () => ({
@@ -41,15 +40,6 @@ function PaymentFailedPage() {
     }
     localStorage.removeItem("lastOrderId");
 
-    // 2. Σημαδεύουμε την απλήρωτη παραγγελία ως FAILED / CANCELLED στη βάση
-    if (!Number.isNaN(failedIdNum)) {
-      supabase
-        .from("orders")
-        .update({ payment_status: "FAILED", prep_status: "CANCELLED" })
-        .eq("id", failedIdNum)
-        .eq("payment_status", "PENDING")
-        .then(() => {});
-    }
   }, []);
   
   const t = {
