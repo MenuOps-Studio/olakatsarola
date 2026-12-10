@@ -56,9 +56,9 @@ export function LiveTracker() {
       }
 
       const { data, error } = await supabase
-        .from("orders")
-        .select("id, daily_order_number, prep_status, payment_method, payment_status")
-        .in("id", activeIds);
+        .from("order_tracking")
+        .select("order_id, daily_order_number, prep_status, payment_method, payment_status")
+        .in("order_id", activeIds);
 
       if (error) {
         console.error("Σφάλμα φόρτωσης στο LiveTracker:", error);
@@ -74,7 +74,7 @@ export function LiveTracker() {
               !(o.payment_method === "CARD" && o.payment_status !== "PAID")
           )
           .map((o) => ({
-            id: o.id,
+            id: o.order_id,
             daily_order_number: o.daily_order_number,
             status: o.prep_status as OrderStatus,
           }));
@@ -83,23 +83,21 @@ export function LiveTracker() {
         localStorage.setItem("scaneat_active_orders", JSON.stringify(pending.map(o => o.id)));
       }
 
-      // Κλείσιμο του παλιού καναλιού αν υπάρχει
       if (channel) {
         await supabase.removeChannel(channel);
       }
 
-      // Δημιουργία ΜΟΝΑΔΙΚΟΥ καναλιού για να μην χτυπάει το σφάλμα του subscribe
       const uniqueChannelName = `tracking_${Date.now()}`;
       
       channel = supabase
         .channel(uniqueChannelName)
         .on(
           'postgres_changes',
-          { event: 'UPDATE', schema: 'public', table: 'orders' },
+          { event: 'UPDATE', schema: 'public', table: 'order_tracking' },
           (payload) => {
             const updatedOrder = payload.new;
             const newStatus = updatedOrder['prep_status'] as OrderStatus;
-            const updatedId = updatedOrder['id'] as number;
+            const updatedId = updatedOrder['order_id'] as number;
 
             setOrders((prev) => {
               if (newStatus === "COMPLETED" || newStatus === "CANCELLED") {

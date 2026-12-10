@@ -112,9 +112,9 @@ export function CartDrawer() {
     if (!trackingId) return;
 
     supabase
-      .from('orders')
+      .from('order_tracking')
       .select('daily_order_number, prep_status')
-      .eq('id', trackingId)
+      .eq('order_id', trackingId)
       .single()
       .then(({ data }) => {
         if (data) {
@@ -125,7 +125,7 @@ export function CartDrawer() {
 
     const channel = supabase
       .channel(`order-tracking-${trackingId}`)
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: `id=eq.${trackingId}` },
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'order_tracking', filter: `order_id=eq.${trackingId}` },
         (payload) => {
           setOrderStatus(payload.new['prep_status']);
           if (payload.new['prep_status'] === "PREPARING") toast.success(t('toastPrep'));
@@ -144,75 +144,80 @@ export function CartDrawer() {
     if (!/^\d{10}$/.test(phone)) { toast.error(t('errPhone')); return; }
     setIsSubmitting(true);
     try {
-      const { data: restData, error: restError } = await supabase.from("restaurants").select("id").eq("slug", "ola-katsarola").single();
-      if (restError || !restData) throw new Error("Δεν βρέθηκε το εστιατόριο");
+      const payloadItems = lines.map((line) => {
+        const rawDbId = (line.rawItem as any)?.raw?.id ?? line.itemId;
+        const isIndividual =
+          line.name.includes("(Ατομικό)") ||
+          line.name.includes("(Individual)") ||
+          line.name.includes("(Единична)");
 
-      const formattedItems = lines.map(line => ({
-        id: line.itemId, name: line.name, price: line.price, quantity: line.qty,
-        removedIngredients: line.removed, itemNote: line.note || "" 
-      }));
+        return {
+          id: rawDbId,
+          variant: isIndividual ? "individual" : "standard",
+          quantity: line.qty,
+          removedIngredients: line.removed,
+          itemNote: line.note || "",
+        };
+      });
 
-      const orderNotes = [ 
-        floor && `Όροφος: ${floor}`, 
-        bell && `Κουδούνι: ${bell}`, 
-        comments && `${comments}` 
+      const orderNotes = [
+        floor && `Όροφος: ${floor}`,
+        bell && `Κουδούνι: ${bell}`,
+        comments && `${comments}`,
       ].filter(Boolean).join(" | ");
-
-      const { data: newOrder, error } = await supabase.from("orders").insert({
-        restaurant_id: restData.id, 
-        order_type: "DELIVERY", 
-        customer_last_name: name, 
-        customer_phone: phone, 
-        customer_address: address, 
-        table_number: "Πακέτο",
-        notes: orderNotes, 
-        items: formattedItems, 
-        total_amount: total,
-        delivery_fee: DELIVERY_FEES[deliveryZone],
-        delivery_zone: deliveryZone,
-        payment_method: payment === "card" ? "CARD" : "CASH", 
-        payment_status: payment === "card" ? "PENDING" : "UNPAID",
-        prep_status: "WAITING", 
-        created_at: new Date().toISOString()
-      }).select("id, daily_order_number, prep_status").single();
-
-      if (error) throw error;
-      localStorage.setItem("lastOrderId", newOrder.id.toString());
 
       if (payment === "card") {
         setStep("redirect");
-        const { data: vivaData, error: vivaError } = await supabase.functions.invoke("create-viva-order", {
-          body: { orderId: newOrder.id },
-        });
-        if (vivaError || !vivaData?.checkoutUrl) {
-          throw new Error(vivaData?.error || "Αποτυχία δημιουργίας πληρωμής Viva.com.");
+      }
+
+      const { data: orderResult, error: orderError } = await supabase.functions.invoke("create-order", {
+        body: {
+          restaurantSlug: "ola-katsarola",
+          customerName: name.trim(),
+          customerPhone: phone.trim(),
+          customerAddress: address.trim(),
+          notes: orderNotes,
+          deliveryZone,
+          paymentMethod: payment === "card" ? "CARD" : "CASH",
+          items: payloadItems,
+        },
+      });
+
+      if (orderError || !orderResult?.orderId) {
+        throw new Error(orderResult?.error || orderError?.message || "Order creation failed");
+      }
+
+      localStorage.setItem("lastOrderId", String(orderResult.orderId));
+
+      if (payment === "card") {
+        if (!orderResult.checkoutUrl) {
+          throw new Error("Αποτυχία δημιουργίας πληρωμής viva.com.");
         }
-        // Σημειώνουμε ότι ο πελάτης έφυγε για Viva (τα προϊόντα ΜΕΝΟΥΝ στο καλάθι)
-        sessionStorage.setItem("viva_pending_order_id", newOrder.id.toString());
-        window.location.href = vivaData.checkoutUrl;
+        window.location.href = orderResult.checkoutUrl;
         return;
       }
 
-      // ΜΟΝΟ για αντικαταβολή (μετρητά) μπαίνει αμέσως στο LiveTracker
       const savedOrders = localStorage.getItem("scaneat_active_orders");
       let activeList: number[] = [];
-      if (savedOrders) {
-        try { activeList = JSON.parse(savedOrders); } catch (e) { activeList = []; }
+      if (savedOrders) { try { activeList = JSON.parse(savedOrders); } catch { activeList = []; } }
+      if (!activeList.includes(orderResult.orderId)) {
+        activeList.push(orderResult.orderId);
+        localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
+        window.dispatchEvent(new Event("scaneat_new_order_added"));
       }
-      if (!activeList.includes(newOrder.id)) activeList.push(newOrder.id);
-      localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
-      window.dispatchEvent(new Event("scaneat_new_order_added"));
 
-      setTrackingId(newOrder.id);
-      setTrackingDisplayNum(newOrder.daily_order_number || newOrder.id);
-      setOrderStatus(newOrder.prep_status);
+      setTrackingId(orderResult.orderId);
+      setTrackingDisplayNum(orderResult.dailyOrderNumber || orderResult.orderId);
+      setOrderStatus(orderResult.prepStatus || "WAITING");
       clear();
       setStep("tracking");
     } catch (err) {
       console.error("Σφάλμα καταχώρησης:", err);
       toast.error(t('errGeneral'));
-      setStep("cart");
-    } finally { setIsSubmitting(false); }
+      setStep("checkout");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const getStepStatus = (stepName: string) => {
