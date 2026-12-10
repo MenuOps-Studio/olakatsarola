@@ -139,6 +139,19 @@ function SuccessPage() {
 
     setOrderId(parsedId);
 
+    const savedOrders = localStorage.getItem("scaneat_active_orders");
+    let activeList: number[] = [];
+    if (savedOrders) {
+      try {
+        activeList = JSON.parse(savedOrders);
+      } catch {}
+    }
+    if (!activeList.includes(parsedId)) {
+      activeList.push(parsedId);
+      localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
+      window.dispatchEvent(new Event("scaneat_new_order_added"));
+    }
+
     // 3. Αρχική φόρτωση της κατάστασης (prep_status)
     const fetchStatus = async () => {
       const { data } = await supabase

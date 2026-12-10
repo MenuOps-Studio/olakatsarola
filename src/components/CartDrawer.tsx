@@ -16,8 +16,8 @@ const drawerTranslations = {
   el: {
     cartHeader: "ScanEat Καλάθι", checkoutHeader: "Ολοκλήρωση", trackingHeader: "Παρακολούθηση", empty: "Το καλάθι σας είναι άδειο", without: "Χωρίς", total: "Τελικό Σύνολο", continue: "Συνέχεια στην Παραγγελία",
     name: "Ονοματεπώνυμο *", namePh: "π.χ. Γιώργος Παπαδόπουλος", phone: "Τηλέφωνο Επικοινωνίας *", phonePh: "π.χ. 6900000000", address: "Διεύθυνση παράδοσης *", addressPh: "Οδός και αριθμός", floor: "Όροφος", floorPh: "π.χ. 2ος", bell: "Κουδούνι", bellPh: "π.χ. Παπαδόπουλος", comments: "Σχόλια", commentsPh: "Πρόσθετες οδηγίες (προαιρετικό)",
-    payment: "Τρόπος πληρωμής", cash: "Αντικαταβολή", card: "Κάρτα", vivaInfo: "Θα μεταφερθείτε με ασφάλεια στο Viva Wallet Smart Checkout.", termsPre: "Έχω διαβάσει και αποδέχομαι τους", termsLink: "Όρους Χρήσης", and: "και την", privacyLink: "Πολιτική Απορρήτου",
-    submitViva: "Πληρωμή με Viva Wallet", submitOrder: "Υποβολή Παραγγελίας", redirecting: "Μεταφορά στο Viva Wallet Smart Checkout…", dontClose: "Μην κλείσετε το παράθυρο.", orderSent: "Η Παραγγελία εστάλη!", trackNum: "Αριθμός παρακολούθησης",
+    payment: "Τρόπος πληρωμής", cash: "Αντικαταβολή", card: "Κάρτα", vivaInfo: "Θα μεταφερθείτε με ασφάλεια στο viva.com Smart Checkout.", termsPre: "Έχω διαβάσει και αποδέχομαι τους", termsLink: "Όρους Χρήσης", and: "και την", privacyLink: "Πολιτική Απορρήτου",
+    submitViva: "Πληρωμή με viva.com", submitOrder: "Υποβολή Παραγγελίας", redirecting: "Μεταφορά στο viva.com Smart Checkout…", dontClose: "Μην κλείσετε το παράθυρο.", orderSent: "Η Παραγγελία εστάλη!", trackNum: "Αριθμός παρακολούθησης",
     cancelTitle: "Η παραγγελία ακυρώθηκε", cancelDesc: "Το κατάστημα αδυνατεί να εξυπηρετήσει την παραγγελία σας αυτή τη στιγμή.", statusWaiting: "Λήφθηκε", statusWaitingDesc: "Το κατάστημα ελέγχει την παραγγελία.", statusPrep: "Ετοιμάζεται", statusPrepDesc: "Η κατσαρόλα πήρε φωτιά!", statusReady: "Έτοιμη", statusReadyDesc: "Περιμένει τον διανομέα να την παραλάβει.", statusComp: "Στον δρόμο", statusCompDesc: "Έρχεται από στιγμή σε στιγμή!", closeWindow: "Κλείσιμο παραθύρου", toastPrep: "Η παραγγελία σας μπήκε στην κουζίνα!", toastReady: "Η παραγγελία ετοιμάστηκε και περιμένει τον διανομέα!", toastComp: "Ο διανομέας παρέλαβε! Η παραγγελία είναι στον δρόμο!", toastCancel: "Η παραγγελία ακυρώθηκε από το κατάστημα.", errName: "Το όνομα πρέπει να έχει τουλάχιστον 3 χαρακτήρες.", errAddress: "Παρακαλώ συμπληρώστε διεύθυνση.", errPhone: "Το τηλέφωνο πρέπει να αποτελείται από ακριβώς 10 αριθμούς.", errGeneral: "Υπήρξε πρόβλημα με την παραγγελία. Δοκιμάστε ξανά.",
     deliveryZone: "Περιοχή Παράδοσης", inner: "Εντός Σερρών", outer: "Εκτός Σερρών (Περίχωρα)", itemsTotal: "Αξία Προϊόντων", deliveryCost: "Κόστος Διανομής",
     disclaimer: "Παρακαλούμε επιλέξτε τη σωστή ζώνη. Το τελικό κόστος διανομής ενδέχεται να αναπροσαρμοστεί από το κατάστημα βάσει της ακριβούς διεύθυνσης παράδοσης.",
@@ -26,8 +26,8 @@ const drawerTranslations = {
   en: {
     cartHeader: "ScanEat Cart", checkoutHeader: "Checkout", trackingHeader: "Order Tracking", empty: "Your cart is empty", without: "Without", total: "Total Amount", continue: "Continue to Checkout",
     name: "Full Name *", namePh: "e.g. John Doe", phone: "Phone Number *", phonePh: "e.g. 6900000000", address: "Delivery Address *", addressPh: "Street and number", floor: "Floor", floorPh: "e.g. 2nd", bell: "Bell", bellPh: "e.g. Doe", comments: "Comments", commentsPh: "Additional instructions (optional)",
-    payment: "Payment Method", cash: "Cash on Delivery", card: "Credit/Debit Card", vivaInfo: "You will be securely redirected to Viva Wallet Smart Checkout.", termsPre: "I have read and accept the", termsLink: "Terms of Use", and: "and the", privacyLink: "Privacy Policy",
-    submitViva: "Pay with Viva Wallet", submitOrder: "Submit Order", redirecting: "Redirecting to Viva Wallet Smart Checkout…", dontClose: "Please do not close this window.", orderSent: "Order Sent!", trackNum: "Tracking number",
+    payment: "Payment Method", cash: "Cash on Delivery", card: "Credit/Debit Card", vivaInfo: "You will be securely redirected to viva.com Smart Checkout.", termsPre: "I have read and accept the", termsLink: "Terms of Use", and: "and the", privacyLink: "Privacy Policy",
+    submitViva: "Pay with viva.com", submitOrder: "Submit Order", redirecting: "Redirecting to viva.com Smart Checkout…", dontClose: "Please do not close this window.", orderSent: "Order Sent!", trackNum: "Tracking number",
     cancelTitle: "Order Cancelled", cancelDesc: "The restaurant is unable to fulfill your order at this time.", statusWaiting: "Received", statusWaitingDesc: "The restaurant is reviewing your order.", statusPrep: "Preparing", statusPrepDesc: "Your meal is being cooked!", statusReady: "Ready", statusReadyDesc: "Waiting for the courier to pick it up.", statusComp: "On the Way", statusCompDesc: "Arriving shortly!", closeWindow: "Close window", toastPrep: "Your order is now in the kitchen!", toastReady: "Your order is ready and waiting for the courier!", toastComp: "The courier has picked up your order! It's on the way!", toastCancel: "Your order was cancelled by the restaurant.", errName: "Name must be at least 3 characters long.", errAddress: "Please provide a delivery address.", errPhone: "Phone must consist of exactly 10 digits.", errGeneral: "There was a problem with your order. Please try again.",
     deliveryZone: "Delivery Area", inner: "Inside Serres", outer: "Outside Serres (Suburbs)", itemsTotal: "Items Value", deliveryCost: "Delivery Fee",
     disclaimer: "Please select the correct zone. The final delivery fee may be adjusted by the store based on the exact delivery address.",
@@ -36,8 +36,8 @@ const drawerTranslations = {
   bg: {
     cartHeader: "ScanEat Количка", checkoutHeader: "Завършване", trackingHeader: "Проследяване", empty: "Количката ви е празна", without: "Без", total: "Общо", continue: "Продължи към поръчка",
     name: "Име и Фамилия *", namePh: "напр. Иван Иванов", phone: "Телефон *", phonePh: "напр. 6900000000", address: "Адрес за доставка *", addressPh: "Улица и номер", floor: "Етаж", floorPh: "напр. 2-ри", bell: "Звънец", bellPh: "напр. Иванов", comments: "Коментари", commentsPh: "Допълнителни инструкции (по избор)",
-    payment: "Начин на плащане", cash: "Наложен платеж", card: "Кредитна/Дебитна карта", vivaInfo: "Ще бъдете пренасочени сигурно към Viva Wallet Smart Checkout.", termsPre: "Прочетох и приемам", termsLink: "Условията за ползване", and: "и", privacyLink: "Политиката за поверителност",
-    submitViva: "Плати с Viva Wallet", submitOrder: "Изпрати поръчка", redirecting: "Пренасочване към Viva Wallet Smart Checkout…", dontClose: "Моля, не затваряйте този прозорец.", orderSent: "Поръчката е изпратена!", trackNum: "Номер за проследяване",
+    payment: "Начин на плащане", cash: "Наложен платеж", card: "Кредитна/Дебитна карта", vivaInfo: "Ще бъдете пренасочени сигурно към viva.com Smart Checkout.", termsPre: "Прочетох и приемам", termsLink: "Условията за ползване", and: "и", privacyLink: "Политиката за поверителност",
+    submitViva: "Плати с viva.com", submitOrder: "Изпрати поръчка", redirecting: "Пренасочване към viva.com Smart Checkout…", dontClose: "Моля, не затваряйте този прозорец.", orderSent: "Поръчката е изпратена!", trackNum: "Номер за проследяване",
     cancelTitle: "Поръчката е отменена", cancelDesc: "В момента ресторантът не може да изпълни вашата поръчка.", statusWaiting: "Получена", statusWaitingDesc: "Ресторантът преглежда вашата поръчка.", statusPrep: "Приготвя се", statusPrepDesc: "Ястието ви се готви!", statusReady: "Готова", statusReadyDesc: "Чака куриера да я вземе.", statusComp: "На път", statusCompDesc: "Пристига скоро!", closeWindow: "Затвори прозореца", toastPrep: "Поръчката ви е в кухнята!", toastReady: "Поръчката ви е готова и чака куриера!", toastComp: "Куриерът взе поръчката ви! Тя е на път!", toastCancel: "Поръчката ви беше отменена от ресторанта.", errName: "Името трябва да съдържа поне 3 знака.", errAddress: "Моля, въведете адрес за доставка.", errPhone: "Телефонът трябва да съдържа точно 10 цифри.", errGeneral: "Възникна проблем с поръчката ви. Моля, опитайте отново.",
     deliveryZone: "Район за доставка", inner: "В рамките на Серес", outer: "Извън Серес", itemsTotal: "Стойност на артикулите", deliveryCost: "Такса за доставка",
     disclaimer: "Моля, изберете правилната зона. Окончателната такса за доставка може да бъде коригирана от магазина въз основа на точния адрес.",
@@ -167,12 +167,6 @@ export function CartDrawer() {
       if (error) throw error;
       localStorage.setItem('lastOrderId', newOrder.id.toString());
       
-      const savedOrders = localStorage.getItem("scaneat_active_orders");
-      let activeList = [];
-      if (savedOrders) { try { activeList = JSON.parse(savedOrders); } catch (e) { activeList = []; } }
-      activeList.push(newOrder.id);
-      localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
-      window.dispatchEvent(new Event("scaneat_new_order_added"));
 
      if (payment === "card") {
         setStep("redirect");
@@ -185,6 +179,13 @@ export function CartDrawer() {
         window.location.href = vivaData.checkoutUrl;
         return;
       }
+
+      const savedOrders = localStorage.getItem("scaneat_active_orders");
+      let activeList = [];
+      if (savedOrders) { try { activeList = JSON.parse(savedOrders); } catch (e) { activeList = []; } }
+      activeList.push(newOrder.id);
+      localStorage.setItem("scaneat_active_orders", JSON.stringify(activeList));
+      window.dispatchEvent(new Event("scaneat_new_order_added"));
 
       setTrackingId(newOrder.id);
       setTrackingDisplayNum(newOrder.daily_order_number || newOrder.id);
@@ -335,6 +336,40 @@ export function CartDrawer() {
                           <button type="button" key={v} onClick={() => setPayment(v)} className={`flex h-12 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors ${payment === v ? "bg-ink text-ink-foreground shadow-sm" : "text-muted-foreground hover:bg-border/50"}`}><Icon className="h-4 w-4" /> {label}</button>
                         ))}
                       </div>
+
+                      {/* Official viva.com payment badge */}
+                      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-medium text-muted-foreground">
+                            {lang === "en" ? "Secured by" : lang === "bg" ? "Защитено от" : "Ασφαλείς πληρωμές"}
+                          </span>
+                          <svg
+                            aria-label="viva.com"
+                            viewBox="0 0 112 24"
+                            className="h-4 w-auto"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <text
+                              x="0"
+                              y="18"
+                              fill="#1B1F3B"
+                              fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+                              fontWeight="800"
+                              fontSize="19"
+                              letterSpacing="-0.5"
+                            >
+                              viva
+                              <tspan fill="#00C4B4">.</tspan>
+                              com
+                            </text>
+                          </svg>
+                        </div>
+                        <span className="text-[10px] font-semibold tracking-wide text-muted-foreground">
+                          VISA · Mastercard
+                        </span>
+                      </div>
+
                       {payment === "card" && <p className="mt-2 text-xs text-muted-foreground">{t('vivaInfo')}</p>}
                     </div>
                   </div>

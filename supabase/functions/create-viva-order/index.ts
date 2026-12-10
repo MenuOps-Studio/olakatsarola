@@ -1,78 +1,182 @@
-// supabase/functions/create-viva-order/index.ts
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
-import { encode } from "https://deno.land/std@0.168.0/encoding/base64.ts"
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// Ορίζουμε τα CORS headers ώστε το site μας (frontend) να μπορεί να καλέσει τη συνάρτηση
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+};
 
-serve(async (req: Request) => {
-  // Χειρισμός του preflight request από τον browser (OPTIONS)
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
   }
 
   try {
-    const { amount, customerEmail, customerName, orderNotes } = await req.json()
+    const { orderId } = await req.json();
 
-    // Διαβάζουμε τα μυστικά κλειδιά που βάλαμε στο Supabase Dashboard
-    const merchantId = Deno.env.get('VIVA_MERCHANT_ID')
-    const apiKey = Deno.env.get('VIVA_API_KEY')
-    const sourceCode = Deno.env.get('VIVA_SOURCE_CODE')
-
-    if (!merchantId || !apiKey || !sourceCode) {
-      throw new Error("Missing Viva Wallet credentials in Supabase Secrets")
+    if (!orderId) {
+      return new Response(JSON.stringify({ error: "Λείπει το orderId" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
-    // Το Viva απαιτεί τα credentials σε Base64 μορφή (merchantId:apiKey)
-    const credentials = encode(`${merchantId}:${apiKey}`)
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+    );
 
-    // Το ποσό στο Viva πρέπει να είναι σε cents (π.χ. 10.50 ευρώ = 1050)
-    const amountInCents = Math.round(amount * 100)
+    // 1. Ανάκτηση παραγγελίας μαζί με το delivery_fee
+    const { data: order, error: orderError } = await supabase
+      .from("orders")
+      .select(
+        "id, total_amount, delivery_fee, daily_order_number, customer_last_name, customer_phone"
+      )
+      .eq("id", orderId)
+      .single();
 
-    // Κλήση προς το API του Viva Wallet για δημιουργία Order
-    // (Χρησιμοποιούμε το demo API προς το παρόν: demo.vivapayments.com)
-    // ΟΤΑΝ ΤΟ ΚΑΝΕΙΣ LIVE: θα αλλάξεις το 'demo.vivapayments.com' σε 'www.vivapayments.com'
-    const response = await fetch('https://demo.vivapayments.com/api/orders', {
-      method: 'POST',
+    if (orderError || !order) {
+      return new Response(
+        JSON.stringify({ error: "Η παραγγελία δεν βρέθηκε" }),
+        {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // 2. Τελικό ποσό = total_amount + delivery_fee (σε λεπτά για τη Viva)
+    // 2. Τελικό ποσό σε λεπτά για τη Viva (το total_amount έχει ήδη μέσα το delivery_fee)
+    const amountInCents = Math.round(Number(order.total_amount || 0) * 100);
+
+    if (!amountInCents || amountInCents <= 0) {
+      return new Response(
+        JSON.stringify({ error: "Μη έγκυρο ποσό παραγγελίας" }),
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // 3. Επιλογή Demo ή Live URLs από το VIVA_ENV secret
+    const isDemo = Deno.env.get("VIVA_ENV") === "demo";
+    const ACCOUNTS_URL = isDemo
+      ? "https://demo-accounts.vivapayments.com"
+      : "https://accounts.vivapayments.com";
+    const API_URL = isDemo
+      ? "https://demo-api.vivapayments.com"
+      : "https://api.vivapayments.com";
+    const CHECKOUT_BASE_URL = isDemo
+      ? "https://demo.vivapayments.com/web/checkout"
+      : "https://www.vivapayments.com/web/checkout";
+
+    const clientId = Deno.env.get("VIVA_CLIENT_ID")!;
+    const clientSecret = Deno.env.get("VIVA_CLIENT_SECRET")!;
+    const sourceCode = Deno.env.get("VIVA_SOURCE_CODE")!;
+
+    // 4. Λήψη OAuth2 Access Token από τη Viva
+    const tokenRes = await fetch(`${ACCOUNTS_URL}/connect/token`, {
+      method: "POST",
       headers: {
-        'Authorization': `Basic ${credentials}`,
-        'Content-Type': 'application/json',
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Basic ${btoa(`${clientId}:${clientSecret}`)}`,
+      },
+      body: "grant_type=client_credentials",
+    });
+
+    const tokenData = await tokenRes.json();
+    if (!tokenRes.ok || !tokenData.access_token) {
+      console.error("Viva Token Error:", tokenData);
+      return new Response(
+        JSON.stringify({ error: "Αποτυχία σύνδεσης με Viva (Token)" }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // 5. Δημιουργία Payment Order στη Viva
+    const orderLabel = order.daily_order_number
+      ? `Παραγγελία #${order.daily_order_number}`
+      : `Παραγγελία #${order.id}`;
+
+    const customerPayload: Record<string, string> = {
+      requestLang: "el-GR",
+    };
+    if (order.customer_last_name) {
+      customerPayload.fullName = order.customer_last_name;
+    }
+    if (order.customer_phone) {
+      customerPayload.phone = order.customer_phone;
+    }
+
+    const vivaOrderRes = await fetch(`${API_URL}/checkout/v2/orders`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`,
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
         amount: amountInCents,
-        customerTrns: orderNotes || `ΟΛΑ ΚΑΤΣΑΡΟΛΑ Παραγγελία από ${customerName}`,
-        customer: {
-          email: customerEmail || 'no-email@customer.com',
-          fullName: customerName,
-        },
+        customerTrns: `${orderLabel} - Όλα Κατσαρόλα`,
+        merchantTrns: `order_${order.id}`,
         sourceCode: sourceCode,
-        // Αν θέλεις, μπορείς να περάσεις και το URL επιστροφής όταν πετύχει/αποτύχει
-        // urlSuccess: 'https://olakatsarola.gr/success',
-        // urlFail: 'https://olakatsarola.gr/fail'
+        paymentTimeout: 1800,
+        customer: customerPayload,
       }),
-    })
+    });
 
-    const data = await response.json()
-
-    if (!response.ok) {
-       console.error("Viva Wallet API Error:", data);
-       throw new Error(`Viva API Error: ${data.message || 'Unknown error'}`)
+    const vivaOrderData = await vivaOrderRes.json();
+    if (!vivaOrderRes.ok || !vivaOrderData.orderCode) {
+      console.error("Viva Create Order Error:", vivaOrderData);
+      return new Response(
+        JSON.stringify({
+          error: "Αποτυχία δημιουργίας πληρωμής στη Viva",
+          details: vivaOrderData,
+        }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
     }
 
-    // Το Viva επιστρέφει το OrderCode που χρειαζόμαστε!
-    return new Response(
-      JSON.stringify({ orderCode: data.OrderCode }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 }
-    )
+    const vivaOrderCode = String(vivaOrderData.orderCode);
 
-  } catch (error: any) {
-    console.error("Function Error:", error.message)
+    // 6. Αποθήκευση του viva_order_code στη βάση
+    const { error: updateError } = await supabase
+      .from("orders")
+      .update({
+        viva_order_code: vivaOrderCode,
+        payment_method: "CARD",
+        payment_status: "PENDING",
+      })
+      .eq("id", order.id);
+
+    if (updateError) {
+      console.error("DB Update Error:", updateError);
+    }
+
+    // 7. Επιστροφή του link πληρωμής στο frontend
+    const checkoutUrl = `${CHECKOUT_BASE_URL}?ref=${vivaOrderCode}`;
+
     return new Response(
-      JSON.stringify({ error: error.message }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-    )
+      JSON.stringify({
+        orderCode: vivaOrderCode,
+        checkoutUrl,
+      }),
+      {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  } catch (err) {
+    console.error("Unexpected error:", err);
+    return new Response(JSON.stringify({ error: "Εσωτερικό σφάλμα server" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
-})
+});
