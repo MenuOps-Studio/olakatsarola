@@ -68,7 +68,7 @@ function RootShell({ children }: { children: ReactNode }) {
       "@type": "PostalAddress",
       "streetAddress": "Εθνικής Αντίστασης 33",
       "addressLocality": "Σέρρες",
-      "postalCode": "621 22",
+      "postalCode": "62100",
       "addressCountry": "GR"
     },
     "geo": {
