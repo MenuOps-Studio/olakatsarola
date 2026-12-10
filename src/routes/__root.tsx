@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet, Link, createRootRouteWithContext, useRouter, useLocation, HeadContent, Scripts, type ErrorComponentProps,
+  Outlet, Link, createRootRouteWithContext, useRouter, useLocation, useNavigate, HeadContent, Scripts, type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,7 +12,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Toaster } from "@/components/ui/sonner";
 import { LiveTracker } from "@/components/LiveTracker";
-import { I18nProvider, useI18n } from "@/lib/i18n"; 
+import { I18nProvider, useI18n } from "@/lib/i18n";
+import { supabase } from "@/lib/supabase";
 
 
 function NotFoundComponent() {
@@ -144,6 +145,47 @@ function LanguageSwitcher() {
   );
 }
 
+function VivaReturnGuard() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { setOpen } = useCart();
+
+  useEffect(() => {
+    const checkAbandonedViva = async () => {
+      if (
+        location.pathname.startsWith("/success") ||
+        location.pathname.startsWith("/payment-failed")
+      ) {
+        return;
+      }
+
+      const pendingId = sessionStorage.getItem("viva_pending_order_id");
+      if (!pendingId) return;
+
+      const { data } = await supabase
+        .from("orders")
+        .select("payment_status")
+        .eq("id", Number(pendingId))
+        .single();
+
+      if (data?.payment_status === "PAID") {
+        sessionStorage.removeItem("viva_pending_order_id");
+        setOpen(false);
+        navigate({ to: "/success", replace: true });
+      } else {
+        setOpen(false);
+        navigate({ to: "/payment-failed", replace: true });
+      }
+    };
+
+    checkAbandonedViva();
+    window.addEventListener("pageshow", checkAbandonedViva);
+    return () => window.removeEventListener("pageshow", checkAbandonedViva);
+  }, [location.pathname, navigate, setOpen]);
+
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
@@ -161,6 +203,7 @@ function RootComponent() {
             <SiteFooter />
           </div>
           <CartDrawer />
+          <VivaReturnGuard/>
           {!hideLiveTracker && <LiveTracker />}
           <Toaster position="top-center" />
         </CartProvider>

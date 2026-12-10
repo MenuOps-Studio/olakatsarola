@@ -139,12 +139,13 @@ function SuccessPage() {
 
     setOrderId(parsedId);
 
+    sessionStorage.removeItem("viva_pending_order_id");
+
+    // Τώρα που πληρώθηκε, την προσθέτουμε στις ενεργές παραγγελίες του LiveTracker
     const savedOrders = localStorage.getItem("scaneat_active_orders");
     let activeList: number[] = [];
     if (savedOrders) {
-      try {
-        activeList = JSON.parse(savedOrders);
-      } catch {}
+      try { activeList = JSON.parse(savedOrders); } catch {}
     }
     if (!activeList.includes(parsedId)) {
       activeList.push(parsedId);

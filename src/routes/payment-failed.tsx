@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { XCircle, ShoppingBag, Phone, ArrowLeft } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/payment-failed")({
   head: () => ({
@@ -20,12 +21,17 @@ function PaymentFailedPage() {
   const { setOpen } = useCart();
 
   useEffect(() => {
-    const failedOrderId = localStorage.getItem("lastOrderId");
-    if (!failedOrderId) return;
+    const pendingId =
+      sessionStorage.getItem("viva_pending_order_id") ||
+      localStorage.getItem("lastOrderId");
 
-    const failedIdNum = Number(failedOrderId);
+    sessionStorage.removeItem("viva_pending_order_id");
+    if (!pendingId) return;
+
+    const failedIdNum = Number(pendingId);
+
+    // 1. Αφαίρεση από το LiveTracker (τα προϊόντα του καλαθιού ΔΕΝ σβήνονται!)
     const savedOrders = localStorage.getItem("scaneat_active_orders");
-
     if (savedOrders) {
       try {
         const list: number[] = JSON.parse(savedOrders);
@@ -33,10 +39,19 @@ function PaymentFailedPage() {
         localStorage.setItem("scaneat_active_orders", JSON.stringify(cleaned));
       } catch {}
     }
-
     localStorage.removeItem("lastOrderId");
-  }, []);
 
+    // 2. Σημαδεύουμε την απλήρωτη παραγγελία ως FAILED / CANCELLED στη βάση
+    if (!Number.isNaN(failedIdNum)) {
+      supabase
+        .from("orders")
+        .update({ payment_status: "FAILED", prep_status: "CANCELLED" })
+        .eq("id", failedIdNum)
+        .eq("payment_status", "PENDING")
+        .then(() => {});
+    }
+  }, []);
+  
   const t = {
     el: {
       title: "Η πληρωμή δεν ολοκληρώθηκε",
