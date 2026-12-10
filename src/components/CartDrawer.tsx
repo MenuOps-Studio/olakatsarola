@@ -193,6 +193,7 @@ export function CartDrawer() {
         if (!orderResult.checkoutUrl) {
           throw new Error("Αποτυχία δημιουργίας πληρωμής viva.com.");
         }
+        sessionStorage.setItem("viva_pending_order_id", String(orderResult.orderId));
         window.location.href = orderResult.checkoutUrl;
         return;
       }
