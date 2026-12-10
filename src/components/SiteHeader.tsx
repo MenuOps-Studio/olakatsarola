@@ -49,7 +49,7 @@ export function SiteHeader() {
           aria-label="Μετάβαση στην αρχική σελίδα του εστιατορίου Όλα Κατσαρόλα"
           className="flex items-center"
         >
-          <img src={logo} alt="Όλα Κατσαρόλα Λογότυπο" className="h-20 w-auto object-contain" />
+          <img src={logo} alt="Όλα Κατσαρόλα Λογότυπο" className="h-13 w-auto object-contain" />
         </Link>
         
         <nav className="hidden items-center gap-8 md:flex">

@@ -71,7 +71,7 @@ export function SiteFooter() {
           <img
             src={logo}
             alt="Όλα Κατσαρόλα Λογότυπο"
-            className="h-24 w-auto opacity-90 brightness-0 invert"
+            className="h-15 w-auto opacity-90 brightness-0 invert"
           />
           <p className="mt-4 max-w-xs text-sm opacity-80">
             {t.desc1}
