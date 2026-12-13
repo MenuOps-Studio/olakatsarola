@@ -12,6 +12,11 @@ type Step = "cart" | "checkout" | "redirect" | "tracking";
 
 const GOOGLE_REVIEW_LINK = "https://g.page/r/CQGjOh_2adN8EBM/review";
 
+const MIN_ORDER_AMOUNTS: Record<"inner" | "outer", number> = {
+  inner: 5,
+  outer: 15,
+};
+
 const drawerTranslations = {
   el: {
     cartHeader: "ScanEat Καλάθι", checkoutHeader: "Ολοκλήρωση", trackingHeader: "Παρακολούθηση", empty: "Το καλάθι σας είναι άδειο", without: "Χωρίς", total: "Τελικό Σύνολο", continue: "Συνέχεια στην Παραγγελία",
@@ -21,8 +26,9 @@ const drawerTranslations = {
     cancelTitle: "Η παραγγελία ακυρώθηκε", cancelDesc: "Το κατάστημα αδυνατεί να εξυπηρετήσει την παραγγελία σας αυτή τη στιγμή.", statusWaiting: "Λήφθηκε", statusWaitingDesc: "Το κατάστημα ελέγχει την παραγγελία.", statusPrep: "Ετοιμάζεται", statusPrepDesc: "Η κατσαρόλα πήρε φωτιά!", statusReady: "Έτοιμη", statusReadyDesc: "Περιμένει τον διανομέα να την παραλάβει.", statusComp: "Στον δρόμο", statusCompDesc: "Έρχεται από στιγμή σε στιγμή!", closeWindow: "Κλείσιμο παραθύρου", toastPrep: "Η παραγγελία σας μπήκε στην κουζίνα!", toastReady: "Η παραγγελία ετοιμάστηκε και περιμένει τον διανομέα!", toastComp: "Ο διανομέας παρέλαβε! Η παραγγελία είναι στον δρόμο!", toastCancel: "Η παραγγελία ακυρώθηκε από το κατάστημα.", errName: "Το όνομα πρέπει να έχει τουλάχιστον 3 χαρακτήρες.", errAddress: "Παρακαλώ συμπληρώστε διεύθυνση.", errPhone: "Το τηλέφωνο πρέπει να αποτελείται από ακριβώς 10 αριθμούς.", errGeneral: "Υπήρξε πρόβλημα με την παραγγελία. Δοκιμάστε ξανά.",
     deliveryZone: "Περιοχή Παράδοσης", inner: "Εντός Σερρών", outer: "Εκτός Σερρών (Περίχωρα)", itemsTotal: "Αξία Προϊόντων", deliveryCost: "Κόστος Διανομής",
     disclaimer: "Παρακαλούμε επιλέξτε τη σωστή ζώνη. Το τελικό κόστος διανομής ενδέχεται να αναπροσαρμοστεί από το κατάστημα βάσει της ακριβούς διεύθυνσης παράδοσης.",
-    reviewCta: "Πες μας τη γνώμη σου", reviewBtn: "Αξιολόγηση στο Google"
+    reviewCta: "Πες μας τη γνώμη σου", reviewBtn: "Αξιολόγηση στο Google", minOrderWarn: "Ελάχιστη παραγγελία για αυτή τη ζώνη:", minOrderAdd: "Προσθέστε ακόμη", allergens: "Αλλεργιογόνα: Για πληροφορίες σχετικά με αλλεργιογόνα καλέστε μας στο 23210 54111 πριν την παραγγελία."
   },
+
   en: {
     cartHeader: "ScanEat Cart", checkoutHeader: "Checkout", trackingHeader: "Order Tracking", empty: "Your cart is empty", without: "Without", total: "Total Amount", continue: "Continue to Checkout",
     name: "Full Name *", namePh: "e.g. John Doe", phone: "Phone Number *", phonePh: "e.g. 6900000000", address: "Delivery Address *", addressPh: "Street and number", floor: "Floor", floorPh: "e.g. 2nd", bell: "Bell", bellPh: "e.g. Doe", comments: "Comments", commentsPh: "Additional instructions (optional)",
@@ -31,8 +37,10 @@ const drawerTranslations = {
     cancelTitle: "Order Cancelled", cancelDesc: "The restaurant is unable to fulfill your order at this time.", statusWaiting: "Received", statusWaitingDesc: "The restaurant is reviewing your order.", statusPrep: "Preparing", statusPrepDesc: "Your meal is being cooked!", statusReady: "Ready", statusReadyDesc: "Waiting for the courier to pick it up.", statusComp: "On the Way", statusCompDesc: "Arriving shortly!", closeWindow: "Close window", toastPrep: "Your order is now in the kitchen!", toastReady: "Your order is ready and waiting for the courier!", toastComp: "The courier has picked up your order! It's on the way!", toastCancel: "Your order was cancelled by the restaurant.", errName: "Name must be at least 3 characters long.", errAddress: "Please provide a delivery address.", errPhone: "Phone must consist of exactly 10 digits.", errGeneral: "There was a problem with your order. Please try again.",
     deliveryZone: "Delivery Area", inner: "Inside Serres", outer: "Outside Serres (Suburbs)", itemsTotal: "Items Value", deliveryCost: "Delivery Fee",
     disclaimer: "Please select the correct zone. The final delivery fee may be adjusted by the store based on the exact delivery address.",
-    reviewCta: "Tell us your opinion", reviewBtn: "Review us on Google"
+    reviewCta: "Tell us your opinion", reviewBtn: "Review us on Google",
+    minOrderWarn: "Minimum order for this zone:", minOrderAdd: "Add", allergens: "Allergens: For allergen information please call us at 23210 54111 before ordering."
   },
+
   bg: {
     cartHeader: "ScanEat Количка", checkoutHeader: "Завършване", trackingHeader: "Проследяване", empty: "Количката ви е празна", without: "Без", total: "Общо", continue: "Продължи към поръчка",
     name: "Име и Фамилия *", namePh: "напр. Иван Иванов", phone: "Телефон *", phonePh: "напр. 6900000000", address: "Адрес за доставка *", addressPh: "Улица и номер", floor: "Етаж", floorPh: "напр. 2-ри", bell: "Звънец", bellPh: "напр. Иванов", comments: "Коментари", commentsPh: "Допълнителни инструкции (по избор)",
@@ -41,7 +49,7 @@ const drawerTranslations = {
     cancelTitle: "Поръчката е отменена", cancelDesc: "В момента ресторантът не може да изпълни вашата поръчка.", statusWaiting: "Получена", statusWaitingDesc: "Ресторантът преглежда вашата поръчка.", statusPrep: "Приготвя се", statusPrepDesc: "Ястието ви се готви!", statusReady: "Готова", statusReadyDesc: "Чака куриера да я вземе.", statusComp: "На път", statusCompDesc: "Пристига скоро!", closeWindow: "Затвори прозореца", toastPrep: "Поръчката ви е в кухнята!", toastReady: "Поръчката ви е готова и чака куриера!", toastComp: "Куриерът взе поръчката ви! Тя е на път!", toastCancel: "Поръчката ви беше отменена от ресторанта.", errName: "Името трябва да съдържа поне 3 знака.", errAddress: "Моля, въведете адрес за доставка.", errPhone: "Телефонът трябва да съдържа точно 10 цифри.", errGeneral: "Възникна проблем с поръчката ви. Моля, опитайте отново.",
     deliveryZone: "Район за доставка", inner: "В рамките на Серес", outer: "Извън Серес", itemsTotal: "Стойност на артикулите", deliveryCost: "Такса за доставка",
     disclaimer: "Моля, изберете правилната зона. Окончателната такса за доставка може да бъде коригирана от магазина въз основа на точния адрес.",
-    reviewCta: "Споделете вашето мнение", reviewBtn: "Оценете ни в Google"
+    reviewCta: "Споделете вашето мнение", reviewBtn: "Оценете ни в Google", minOrderWarn: "Минимална поръчка за тази зона:", minOrderAdd: "Добавете още", allergens: "Алергени: За информация относно алергени, обадете ни се на 23210 54111 преди поръчка."
   }
 };
 
@@ -66,6 +74,8 @@ export function CartDrawer() {
   const [trackingDisplayNum, setTrackingDisplayNum] = useState<number | null>(null);
   const [orderStatus, setOrderStatus] = useState<string>("WAITING");
   const [ingredientDataMap, setIngredientDataMap] = useState<Record<string, any>>({});
+  const minOrder = MIN_ORDER_AMOUNTS[deliveryZone];
+  const missingForMin = Math.max(0, Number((minOrder - itemsTotal).toFixed(2)));
 
   useEffect(() => {
     const fetchIngs = async () => {
@@ -139,6 +149,10 @@ export function CartDrawer() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (missingForMin > 0) {
+       toast.error(`${t('minOrderWarn')} ${formatPrice(minOrder)}`);
+      return;
+    }
     if (name.trim().length < 3) { toast.error(t('errName')); return; }
     if (!address.trim()) { toast.error(t('errAddress')); return; }
     if (!/^\d{10}$/.test(phone)) { toast.error(t('errPhone')); return; }
@@ -402,13 +416,23 @@ export function CartDrawer() {
                       <div className="mt-1 flex justify-between text-lg font-bold pt-2 border-t border-border/50"><span>{t('total')}</span><span className="text-primary">{formatPrice(total)}</span></div>
                     </div>
 
+                    {missingForMin > 0 && (
+                      <div className="mb-3 rounded-xl border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
+                        {t('minOrderWarn')} <strong>{formatPrice(minOrder)}</strong> ({t('minOrderAdd')} {formatPrice(missingForMin)}).
+                      </div>
+                    )}
+
+                    <p className="mb-3 text-[10px] leading-snug text-muted-foreground">
+                      {t('allergens')}
+                    </p>
+
                     <label className="mb-4 flex items-start gap-3 cursor-pointer">
                       <input type="checkbox" required checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-primary focus:ring-primary" />
                       <span className="text-[11px] text-muted-foreground leading-snug">
-                        {t('termsPre')} <a href="/terms" target="_blank" className="text-primary underline hover:text-primary/80">{t('termsLink')}</a> {t('and')} <a href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">{t('privacyLink')}</a>.
+                        {t('termsPre')} <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">{t('termsLink')}</a> {t('and')} <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">{t('privacyLink')}</a>.
                       </span>
                     </label>
-                    <button disabled={isSubmitting || !acceptedTerms} type="submit" className="flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors hover:bg-primary/90">
+                    <button disabled={isSubmitting || !acceptedTerms || missingForMin > 0} type="submit" className="flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors hover:bg-primary/90">
                       {isSubmitting ? <Loader2 className="h-6 w-6 animate-spin" /> : (payment === "card" ? t('submitViva') : t('submitOrder'))}
                     </button>
                   </div>

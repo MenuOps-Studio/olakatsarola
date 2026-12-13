@@ -9,7 +9,7 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "Όροι χρήσης, στοιχεία επιχείρησης και πολιτική παράδοσης του Όλα Κατσαρόλα.",
+          "Όροι χρήσης, στοιχεία επιχείρησης, αλλεργιογόνα και πολιτική παράδοσης του Όλα Κατσαρόλα.",
       },
     ],
   }),
@@ -59,15 +59,23 @@ const translations = {
     outerMin: "15,00€",
     outerFee: "1,40€",
 
-    secD: "Δ. Πολιτική Ακυρώσεων & Επιστροφών Χρημάτων",
+    secD: "Δ. Πολιτική Ακυρώσεων, Υπαναχώρησης & Επιστροφών",
     d1Pre:
-      "Λόγω της φύσης των προϊόντων (φρέσκα μαγειρευτά φαγητά), ακύρωση παραγγελίας γίνεται δεκτή ",
+      "Σύμφωνα με το άρθρο 3ιβ του Ν. 2251/1994, το δικαίωμα αναιτιολόγητης υπαναχώρησης δεν εφαρμόζεται σε ευαλλοίωτα προϊόντα (φρέσκα μαγειρευτά φαγητά). Ακύρωση παραγγελίας γίνεται δεκτή ",
     d1BoldPre: "μόνο τηλεφωνικά στο ",
     d1Post: " και αποκλειστικά πριν ξεκινήσει η προετοιμασία της παραγγελίας.",
     d2Pre:
       "Σε περίπτωση έγκυρης ακύρωσης παραγγελίας που έχει εξοφληθεί με κάρτα (ή σε περίπτωση αποδεδειγμένου λάθους/ελαττώματος από το κατάστημα), η επιστροφή χρημάτων πραγματοποιείται στην ίδια κάρτα που χρησιμοποιήθηκε για τη συναλλαγή, εντός ",
     d2Days: "3–5 εργάσιμων ημερών",
     d2Post: ".",
+
+    secE: "Ε. Αλλεργιογόνα & Διατροφικές Πληροφορίες",
+    e1Pre:
+      "Σύμφωνα με τον Κανονισμό (ΕΕ) 1169/2011, τα πιάτα μας ενδέχεται να περιέχουν ή να περιέχουν ίχνη αλλεργιογόνων ουσιών (όπως γλουτένη, γαλακτοκομικά, αυγά, ψάρια, μαλάκια, καρκινοειδή, σέλινο, μουστάρδα, ξηρούς καρπούς, σουσάμι κ.ά.). Αν έχετε οποιαδήποτε τροφική αλλεργία ή δυσανεξία, παρακαλούμε επικοινωνήστε μαζί μας τηλεφωνικά στο ",
+    e1Post: " πριν την υποβολή της παραγγελίας σας.",
+
+    secF: "ΣΤ. Εφαρμοστέο Δίκαιο",
+    f1: "Οι παρόντες όροι διέπονται από το Ελληνικό Δίκαιο. Για κάθε διαφορά που τυχόν προκύψει από τη χρήση της ιστοσελίδας ή τις παραγγελίες, αρμόδια ορίζονται τα Δικαστήρια Σερρών.",
   },
   en: {
     back: "Back to menu",
@@ -111,15 +119,23 @@ const translations = {
     outerMin: "€15.00",
     outerFee: "€1.40",
 
-    secD: "D. Cancellation & Refund Policy",
+    secD: "D. Cancellation, Withdrawal & Refund Policy",
     d1Pre:
-      "Due to the perishable nature of our products (freshly cooked meals), order cancellations are accepted ",
+      "Pursuant to Greek Consumer Protection Law 2251/1994, the right of withdrawal does not apply to perishable goods (freshly cooked meals). Order cancellations are accepted ",
     d1BoldPre: "by phone only at ",
     d1Post: " and exclusively before meal preparation has started.",
     d2Pre:
       "In the event of a valid cancellation of a card-paid order (or a confirmed mistake/defect on the store's part), the refund is issued back to the original payment card within ",
     d2Days: "3–5 business days",
     d2Post: ".",
+
+    secE: "E. Allergens & Nutritional Information",
+    e1Pre:
+      "In accordance with EU Regulation 1169/2011, our dishes may contain or have traces of allergens (such as gluten, dairy, eggs, fish, molluscs, crustaceans, celery, mustard, nuts, sesame, etc.). If you have any food allergy or intolerance, please call us at ",
+    e1Post: " before placing your order.",
+
+    secF: "F. Governing Law",
+    f1: "These terms are governed by Greek Law. Any dispute arising from the use of this website or orders placed through it shall fall under the jurisdiction of the Courts of Serres, Greece.",
   },
   bg: {
     back: "Обратно към менюто",
@@ -163,15 +179,23 @@ const translations = {
     outerMin: "15,00€",
     outerFee: "1,40€",
 
-    secD: "Г. Политика за анулиране и възстановяване на суми",
+    secD: "Г. Политика за анулиране, отказ и възстановяване на суми",
     d1Pre:
-      "Поради естеството на продуктите (прясно приготвени ястия), анулиране на поръчка се приема ",
+      "Съгласно гръцкия Закон 2251/1994, правото на отказ не се прилага за бързоразвалящи се храни (прясно приготвени ястия). Анулиране на поръчка се приема ",
     d1BoldPre: "само по телефон на ",
     d1Post: " и единствено преди да е започнало приготвянето на поръчката.",
     d2Pre:
       "В случай на валидно анулиране на поръчка, платена с карта (или при доказана грешка/дефект от страна на ресторанта), сумата се възстановява по същата карта, използвана за транзакцията, в срок от ",
     d2Days: "3–5 работни дни",
     d2Post: ".",
+
+    secE: "Д. Алергени и хранителна информация",
+    e1Pre:
+      "Съгласно Регламент (ЕС) 1169/2011, нашите ястия могат да съдържат или да имат следи от алергени (глутен, млечни продукти, яйца, риба, мекотели, ракообразни, целина, горчица, ядки, сусам и др.). При хранителна алергия или непоносимост, моля свържете се с нас по телефон на ",
+    e1Post: " преди да направите поръчка.",
+
+    secF: "Е. Приложимо право",
+    f1: "Настоящите условия се уреждат от гръцкото законодателство. Всички спорове подлежат на юрисдикцията на съдилищата в Серес.",
   },
 };
 
@@ -254,7 +278,7 @@ function TermsPage() {
               <li>{t.b1}</li>
               <li>
                 {t.b2Pre}
-                <strong className="text-ink">Viva.com</strong>
+                <strong className="text-ink">viva.com</strong>
                 {t.b2Post}
               </li>
             </ul>
@@ -310,6 +334,27 @@ function TermsPage() {
                 {t.d2Post}
               </li>
             </ul>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-ink">{t.secE}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t.e1Pre}
+              <a
+                href="tel:+302321054111"
+                className="text-primary hover:underline font-medium"
+              >
+                23210 54111
+              </a>
+              {t.e1Post}
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-ink">{t.secF}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t.f1}
+            </p>
           </section>
         </div>
       </div>

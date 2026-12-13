@@ -62,7 +62,7 @@ function MenuPage() {
 
       const { data, error } = await supabase
         .from("menu_items")
-        .select("*, restaurants!inner(slug)")
+        .select("*, restaurants!inner(slug, category_order)")
         .eq("restaurants.slug", "ola-katsarola")
         .order("sort_order", { ascending: true, nullsFirst: false });
 
@@ -106,27 +106,38 @@ function MenuPage() {
         return acc;
       }, []);
 
-      const catOrder = [
-        "Σαλάτες",
-        "Ορεκτικά",
-        "Σούπες",
-        "Ζυμαρικά",
-        "Risotto",
-        "Χοιρινό",
-        "Μοσχάρι",
-        "Κοτόπουλο",
-        "Αρνί-Κουνέλι",
-        "Όλα με Κιμά",
-        "Χωρίς Κρέας",
-        "Όσπρια",
-        "Ψάρια - Θαλασσινά",
-        "Αναψυκτικά",
-        "Μπύρες - Ποτά",
+      const fallbackOrder = [
+        'Σαλάτες', 
+        'Ορεκτικά',
+        'Χοιρινό',
+        'Μοσχάρι',
+        'Κοτόπουλο',
+        'Αρνί-Κουνέλι',
+        'Όλα με Κιμά',
+        'Χωρίς Κρέας',
+        'Όσπρια',
+        'Ψάρια-Θαλασσινά', 
+        'Σούπες', 
+        'Ζυμαρικά', 
+        'Risotto', 
+        'Αναψυκτικά', 
+        'Μπύρες-Ποτά',
       ];
+
+      const restaurantData = Array.isArray(data?.[0]?.restaurants)
+        ? data[0].restaurants[0]
+        : data?.[0]?.restaurants;
+
+      const dbOrder = Array.isArray(restaurantData?.category_order)
+        ? restaurantData.category_order
+        : [];
+
+      const catOrder = dbOrder.length > 0 ? dbOrder : fallbackOrder;
+
       grouped.sort((a, b) => {
         const idxA = catOrder.indexOf(a.name);
         const idxB = catOrder.indexOf(b.name);
-        return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+        return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
       });
 
       setCategories(grouped);
@@ -139,6 +150,7 @@ function MenuPage() {
       .channel("menu-updates")
       .on("postgres_changes", { event: "*", schema: "public", table: "menu_items" }, () => fetchMenu())
       .on("postgres_changes", { event: "*", schema: "public", table: "ingredients" }, () => fetchMenu())
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "restaurants" }, () => fetchMenu())
       .subscribe();
 
     return () => {

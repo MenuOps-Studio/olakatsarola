@@ -39,13 +39,12 @@ const translations = {
       "Ονοματεπώνυμο",
       "Διεύθυνση παράδοσης (οδός, αριθμός, όροφος, κουδούνι)",
       "Τηλέφωνο επικοινωνίας",
-      "Διεύθυνση ηλεκτρονικού ταχυδρομείου (email)",
       "Σχόλια ή ειδικές οδηγίες παραγγελίας",
     ],
 
-    sec3: "3. Σκοπός Επεξεργασίας",
+    sec3: "3. Σκοπός & Νομική Βάση Επεξεργασίας",
     s3Text:
-      "Τα προσωπικά σας στοιχεία χρησιμοποιούνται αποκλειστικά για την εκτέλεση, την παράδοση και την τιμολόγηση της παραγγελίας σας, καθώς και για τυχόν απαραίτητη επικοινωνία μαζί σας σχετικά με την εξέλιξή της.",
+      "Τα προσωπικά σας στοιχεία χρησιμοποιούνται αποκλειστικά για την εκτέλεση, την παράδοση και την τιμολόγηση της παραγγελίας σας (εκτέλεση σύμβασης – άρθρο 6 παρ. 1β GDPR), καθώς και για τυχόν απαραίτητη επικοινωνία μαζί σας σχετικά με την εξέλιξή της.",
 
     sec4: "4. Ασφάλεια Πληρωμών",
     s4Pre: "Το κατάστημα ",
@@ -54,13 +53,19 @@ const translations = {
       " στοιχεία πιστωτικών ή χρεωστικών καρτών. Όλες οι ηλεκτρονικές πληρωμές με κάρτα διεκπεραιώνονται αποκλειστικά μέσω του ασφαλούς, κρυπτογραφημένου περιβάλλοντος της ",
     s4Post: ".",
 
-    sec5: "5. Κοινοποίηση σε Τρίτους",
+    sec5: "5. Cookies & Τοπική Αποθήκευση (Local Storage)",
     s5Text:
-      "Τα προσωπικά σας δεδομένα δεν πωλούνται, δεν ενοικιάζονται και δεν κοινοποιούνται σε τρίτους για διαφημιστικούς ή εμπορικούς σκοπούς. Πρόσβαση σε αυτά έχει μόνο το εξουσιοδοτημένο προσωπικό του καταστήματος και οι συνεργάτες που είναι απαραίτητοι για την ολοκλήρωση της παράδοσης ή της πληρωμής.",
+      "Η ιστοσελίδα δεν χρησιμοποιεί διαφημιστικά cookies ή cookies παρακολούθησης (tracking/analytics). Χρησιμοποιείται αποκλειστικά τεχνικά απαραίτητη τοπική αποθήκευση του browser (localStorage / sessionStorage) για τη διατήρηση του καλαθιού αγορών, της επιλεγμένης γλώσσας και της ζωντανής παρακολούθησης ενεργών παραγγελιών.",
 
-    sec6: "6. Δικαιώματα Χρήστη (GDPR)",
-    s6Pre:
-      "Σύμφωνα με τον Κανονισμό GDPR, έχετε ανά πάσα στιγμή το δικαίωμα πρόσβασης, διόρθωσης, διαγραφής ή περιορισμού της επεξεργασίας των προσωπικών σας δεδομένων. Για να ασκήσετε οποιοδήποτε από τα παραπάνω δικαιώματα, μπορείτε να αποστείλετε σχετικό αίτημα στο ",
+    sec6: "6. Κοινοποίηση σε Τρίτους & Χρόνος Διατήρησης",
+    s6Text:
+      "Τα προσωπικά σας δεδομένα δεν πωλούνται, δεν ενοικιάζονται και δεν κοινοποιούνται σε τρίτους για διαφημιστικούς ή εμπορικούς σκοπούς. Πρόσβαση σε αυτά έχει μόνο το εξουσιοδοτημένο προσωπικό του καταστήματος και οι τεχνικοί πάροχοι (φιλοξενία πλατφόρμας, πάροχος πληρωμών viva.com) που ενεργούν ως εκτελούντες την επεξεργασία. Τα στοιχεία παραγγελιών διατηρούνται μόνο για όσο διάστημα απαιτείται για την εξυπηρέτησή σας και τη συμμόρφωση με τη φορολογική νομοθεσία (έως 12 μήνες στο σύστημα παραγγελιών, εκτός αν απαιτείται μεγαλύτερη διατήρηση από τον νόμο).",
+
+    sec7: "7. Δικαιώματα Χρήστη (GDPR)",
+    s7Pre:
+      "Σύμφωνα με τον Κανονισμό GDPR, έχετε ανά πάσα στιγμή το δικαίωμα πρόσβασης, διόρθωσης, διαγραφής ή περιορισμού της επεξεργασίας των προσωπικών σας δεδομένων, αποστέλλοντας αίτημα στο ",
+    s7Post:
+      ". Επίσης, έχετε το δικαίωμα υποβολής καταγγελίας στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (www.dpa.gr).",
   },
   en: {
     back: "Back to menu",
@@ -84,13 +89,12 @@ const translations = {
       "Full name",
       "Delivery address (street, number, floor, doorbell)",
       "Contact phone number",
-      "Email address",
       "Order comments or special delivery instructions",
     ],
 
-    sec3: "3. Purpose of Processing",
+    sec3: "3. Purpose & Legal Basis of Processing",
     s3Text:
-      "Your personal information is used exclusively for processing, delivering, and invoicing your order, as well as for any necessary communication regarding its status.",
+      "Your personal information is used exclusively for processing, delivering, and invoicing your order (performance of a contract – Art. 6(1)(b) GDPR), as well as for any necessary communication regarding its status.",
 
     sec4: "4. Payment Security",
     s4Pre: "The store ",
@@ -99,13 +103,19 @@ const translations = {
       " credit or debit card details. All online card payments are processed exclusively through the secure, encrypted environment of ",
     s4Post: ".",
 
-    sec5: "5. Third-Party Sharing",
+    sec5: "5. Cookies & Local Storage",
     s5Text:
-      "Your personal data is never sold, rented, or shared with third parties for advertising or commercial purposes. Access is restricted solely to authorized store personnel and essential partners required to complete delivery or payment.",
+      "This website does not use advertising or tracking/analytics cookies. It uses strictly necessary browser storage (localStorage / sessionStorage) solely to preserve your shopping cart, language preference, and live order tracking status.",
 
-    sec6: "6. User Rights (GDPR)",
-    s6Pre:
-      "Under the GDPR, you have the right at any time to request access to, rectification, erasure, or restriction of the processing of your personal data. To exercise any of these rights, please send your request to ",
+    sec6: "6. Third-Party Sharing & Data Retention",
+    s6Text:
+      "Your personal data is never sold, rented, or shared with third parties for advertising or commercial purposes. Access is restricted solely to authorized store personnel and essential technical processors (platform hosting, payment provider viva.com). Order data is retained only as long as necessary to fulfill orders and comply with tax obligations (up to 12 months in the ordering system, unless a longer retention period is required by law).",
+
+    sec7: "7. User Rights (GDPR)",
+    s7Pre:
+      "Under the GDPR, you have the right at any time to request access to, rectification, erasure, or restriction of the processing of your personal data by emailing ",
+    s7Post:
+      ". You also have the right to lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr).",
   },
   bg: {
     back: "Обратно към менюто",
@@ -129,13 +139,12 @@ const translations = {
       "Име и фамилия",
       "Адрес за доставка (улица, номер, етаж, звънец)",
       "Телефон за контакт",
-      "Имейл адрес",
       "Коментари или специални инструкции към поръчката",
     ],
 
-    sec3: "3. Цел на обработването",
+    sec3: "3. Цел и правно основание на обработването",
     s3Text:
-      "Вашите лични данни се използват единствено за изпълнението, доставката и фактурирането на вашата поръчка, както и за необходима комуникация във връзка с нейния статус.",
+      "Вашите лични данни се използват единствено за изпълнението, доставката и фактурирането на вашата поръчка (изпълнение на договор – чл. 6, пар. 1, б. „б“ от GDPR), както и за необходима комуникация във връзка с нейния статус.",
 
     sec4: "4. Сигурност на плащанията",
     s4Pre: "Ресторантът ",
@@ -144,13 +153,19 @@ const translations = {
       " данни за кредитни или дебитни карти. Всички онлайн плащания с карта се обработват изключително чрез сигурната, криптирана среда на ",
     s4Post: ".",
 
-    sec5: "5. Споделяне с трети страни",
+    sec5: "5. Бисквитки и локално съхранение (Local Storage)",
     s5Text:
-      "Вашите лични данни не се продават, не се отдават под наем и не се споделят с трети страни за рекламни или търговски цели. Достъп до тях има само оторизираният персонал на ресторанта и партньорите, необходими за извършване на доставката или плащането.",
+      "Уебсайтът не използва рекламни или проследяващи бисквитки. Използва се единствено технически необходимо локално съхранение в браузъра (localStorage / sessionStorage) за запазване на количката, избрания език и проследяването на активни поръчки.",
 
-    sec6: "6. Права на потребителя (GDPR)",
-    s6Pre:
-      "Съгласно Регламента GDPR имате право по всяко време на достъп, коригиране, изтриване или ограничаване на обработването на вашите лични данни. За да упражните някое от тези права, можете да изпратите запитване на ",
+    sec6: "6. Споделяне с трети страни и срок на съхранение",
+    s6Text:
+      "Вашите лични данни не се продават, не се отдават под наем и не се споделят с трети страни за рекламни или търговски цели. Достъп до тях има само оторизираният персонал на ресторанта и необходимите технически доставчици (хостинг, платежен оператор viva.com). Данните за поръчки се съхраняват само за срока, необходим за обслужването и спазването на данъчното законодателство (до 12 месеца в системата, освен ако законът не изисква по-дълъг срок).",
+
+    sec7: "7. Права на потребителя (GDPR)",
+    s7Pre:
+      "Съгласно Регламента GDPR имате право по всяко време на достъп, коригиране, изтриване или ограничаване на обработването на вашите лични данни, като изпратите запитване на ",
+    s7Post:
+      ". Също така имате право да подадете жалба до Гръцкия орган за защита на личните данни (www.dpa.gr).",
   },
 };
 
@@ -228,7 +243,7 @@ function PrivacyPage() {
               {t.s4Pre}
               <strong className="text-ink">{t.s4Bold}</strong>
               {t.s4Mid}
-              <strong className="text-ink">Viva.com</strong>
+              <strong className="text-ink">viva.com</strong>
               {t.s4Post}
             </p>
           </section>
@@ -243,14 +258,21 @@ function PrivacyPage() {
           <section className="space-y-2.5">
             <h2 className="text-lg font-bold text-ink">{t.sec6}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t.s6Pre}
+              {t.s6Text}
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="text-lg font-bold text-ink">{t.sec7}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {t.s7Pre}
               <a
                 href="mailto:diamantisbasias@gmail.com"
                 className="text-primary hover:underline font-medium"
               >
                 diamantisbasias@gmail.com
               </a>
-              .
+              {t.s7Post}
             </p>
           </section>
         </div>

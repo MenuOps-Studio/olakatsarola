@@ -9,7 +9,7 @@ export function SiteFooter() {
   const t = {
     el: {
       desc1: "Παραδοσιακό Μαγειρείο Σερρών",
-      desc2: "Εθνικής Αντίστασης 33, Σέρρες 621 22",
+      desc2: "Εθνικής Αντίστασης 33, Σέρρες 62100",
       desc3: "Τηλ: 2321 054111",
       nav: "Πλοήγηση",
       home: "Αρχική",
@@ -23,7 +23,7 @@ export function SiteFooter() {
     },
     en: {
       desc1: "Traditional Eatery in Serres",
-      desc2: "Ethnikis Antistasis 33, Serres 621 22",
+      desc2: "Ethnikis Antistasis 33, Serres 62100",
       desc3: "Tel: +30 2321 054111",
       nav: "Navigation",
       home: "Home",
@@ -37,7 +37,7 @@ export function SiteFooter() {
     },
     bg: {
       desc1: "Традиционен Ресторант в Серес",
-      desc2: "Етникис Антистасис 33, Серес 621 22",
+      desc2: "Етникис Антистасис 33, Серес 62100",
       desc3: "Тел: +30 2321 054111",
       nav: "Навигация",
       home: "Начало",
@@ -51,7 +51,7 @@ export function SiteFooter() {
     },
   }[lang] || {
     desc1: "Παραδοσιακό Μαγειρείο Σερρών",
-    desc2: "Εθνικής Αντίστασης 33, Σέρρες 621 22",
+    desc2: "Εθνικής Αντίστασης 33, Σέρρες 62100",
     desc3: "Τηλ: 2321 054111",
     nav: "Πλοήγηση",
     home: "Αρχική",
@@ -196,7 +196,7 @@ export function SiteFooter() {
       <div className="border-t border-ink-foreground/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs sm:flex-row">
           <p className="opacity-60">
-            © {new Date().getFullYear()} ΟΛΑ ΚΑΤΣΑΡΟΛΑ · Powered by ScanEat | WebDiiz
+            © {new Date().getFullYear()} ΟΛΑ ΚΑΤΣΑΡΟΛΑ 
           </p>
           <div className="flex items-center gap-4 opacity-75">
             <Link
