@@ -26,7 +26,8 @@ const drawerTranslations = {
     cancelTitle: "Η παραγγελία ακυρώθηκε", cancelDesc: "Το κατάστημα αδυνατεί να εξυπηρετήσει την παραγγελία σας αυτή τη στιγμή.", statusWaiting: "Λήφθηκε", statusWaitingDesc: "Το κατάστημα ελέγχει την παραγγελία.", statusPrep: "Ετοιμάζεται", statusPrepDesc: "Η κατσαρόλα πήρε φωτιά!", statusReady: "Έτοιμη", statusReadyDesc: "Περιμένει τον διανομέα να την παραλάβει.", statusComp: "Στον δρόμο", statusCompDesc: "Έρχεται από στιγμή σε στιγμή!", closeWindow: "Κλείσιμο παραθύρου", toastPrep: "Η παραγγελία σας μπήκε στην κουζίνα!", toastReady: "Η παραγγελία ετοιμάστηκε και περιμένει τον διανομέα!", toastComp: "Ο διανομέας παρέλαβε! Η παραγγελία είναι στον δρόμο!", toastCancel: "Η παραγγελία ακυρώθηκε από το κατάστημα.", errName: "Το όνομα πρέπει να έχει τουλάχιστον 3 χαρακτήρες.", errAddress: "Παρακαλώ συμπληρώστε διεύθυνση.", errPhone: "Το τηλέφωνο πρέπει να αποτελείται από ακριβώς 10 αριθμούς.", errGeneral: "Υπήρξε πρόβλημα με την παραγγελία. Δοκιμάστε ξανά.",
     deliveryZone: "Περιοχή Παράδοσης", inner: "Εντός Σερρών", outer: "Εκτός Σερρών (Περίχωρα)", itemsTotal: "Αξία Προϊόντων", deliveryCost: "Κόστος Διανομής",
     disclaimer: "Παρακαλούμε επιλέξτε τη σωστή ζώνη. Το τελικό κόστος διανομής ενδέχεται να αναπροσαρμοστεί από το κατάστημα βάσει της ακριβούς διεύθυνσης παράδοσης.",
-    reviewCta: "Πες μας τη γνώμη σου", reviewBtn: "Αξιολόγηση στο Google", minOrderWarn: "Ελάχιστη παραγγελία για αυτή τη ζώνη:", minOrderAdd: "Προσθέστε ακόμη", allergens: "Αλλεργιογόνα: Για πληροφορίες σχετικά με αλλεργιογόνα καλέστε μας στο 23210 54111 πριν την παραγγελία."
+    reviewCta: "Πες μας τη γνώμη σου", reviewBtn: "Αξιολόγηση στο Google", minOrderWarn: "Ελάχιστη παραγγελία για αυτή τη ζώνη:", minOrderAdd: "Προσθέστε ακόμη", allergens: "Αλλεργιογόνα: Για πληροφορίες σχετικά με αλλεργιογόνα καλέστε μας στο 23210 54111 πριν την παραγγελία.",
+    storeClosedTitle: "Οι online παραγγελίες είναι προσωρινά κλειστές.", storeClosedDesc: "Για πληροφορίες ή τηλεφωνική παραγγελία καλέστε στο"
   },
 
   en: {
@@ -38,7 +39,8 @@ const drawerTranslations = {
     deliveryZone: "Delivery Area", inner: "Inside Serres", outer: "Outside Serres (Suburbs)", itemsTotal: "Items Value", deliveryCost: "Delivery Fee",
     disclaimer: "Please select the correct zone. The final delivery fee may be adjusted by the store based on the exact delivery address.",
     reviewCta: "Tell us your opinion", reviewBtn: "Review us on Google",
-    minOrderWarn: "Minimum order for this zone:", minOrderAdd: "Add", allergens: "Allergens: For allergen information please call us at 23210 54111 before ordering."
+    minOrderWarn: "Minimum order for this zone:", minOrderAdd: "Add", allergens: "Allergens: For allergen information please call us at 23210 54111 before ordering.",
+    storeClosedTitle: "Online orders are temporarily paused.", storeClosedDesc: "For information or phone orders, please call"
   },
 
   bg: {
@@ -49,14 +51,15 @@ const drawerTranslations = {
     cancelTitle: "Поръчката е отменена", cancelDesc: "В момента ресторантът не може да изпълни вашата поръчка.", statusWaiting: "Получена", statusWaitingDesc: "Ресторантът преглежда вашата поръчка.", statusPrep: "Приготвя се", statusPrepDesc: "Ястието ви се готви!", statusReady: "Готова", statusReadyDesc: "Чака куриера да я вземе.", statusComp: "На път", statusCompDesc: "Пристига скоро!", closeWindow: "Затвори прозореца", toastPrep: "Поръчката ви е в кухнята!", toastReady: "Поръчката ви е готова и чака куриера!", toastComp: "Куриерът взе поръчката ви! Тя е на път!", toastCancel: "Поръчката ви беше отменена от ресторанта.", errName: "Името трябва да съдържа поне 3 знака.", errAddress: "Моля, въведете адрес за доставка.", errPhone: "Телефонът трябва да съдържа точно 10 цифри.", errGeneral: "Възникна проблем с поръчката ви. Моля, опитайте отново.",
     deliveryZone: "Район за доставка", inner: "В рамките на Серес", outer: "Извън Серес", itemsTotal: "Стойност на артикулите", deliveryCost: "Такса за доставка",
     disclaimer: "Моля, изберете правилната зона. Окончателната такса за доставка може да бъде коригирана от магазина въз основа на точния адрес.",
-    reviewCta: "Споделете вашето мнение", reviewBtn: "Оценете ни в Google", minOrderWarn: "Минимална поръчка за тази зона:", minOrderAdd: "Добавете още", allergens: "Алергени: За информация относно алергени, обадете ни се на 23210 54111 преди поръчка."
+    reviewCta: "Споделете вашето мнение", reviewBtn: "Оценете ни в Google", minOrderWarn: "Минимална поръчка за тази зона:", minOrderAdd: "Добавете още", allergens: "Алергени: За информация относно алергени, обадете ни се на 23210 54111 преди поръчка.",
+    storeClosedTitle: "Онлайн поръчките са временно преустановени.", storeClosedDesc: "За информация или поръчка по телефона, обадете се на"
   }
 };
 
 export function CartDrawer() {
   const { open, setOpen, lines, itemsTotal, total, deliveryZone, setDeliveryZone, setQty, clear } = useCart();
-  const { lang, getLocalizedField } = useI18n(); 
-  
+  const { lang, getLocalizedField } = useI18n();
+
   const t = (key: keyof typeof drawerTranslations.el) => drawerTranslations[lang][key] || drawerTranslations.el[key];
 
   const [step, setStep] = useState<Step>("cart");
@@ -74,6 +77,8 @@ export function CartDrawer() {
   const [trackingDisplayNum, setTrackingDisplayNum] = useState<number | null>(null);
   const [orderStatus, setOrderStatus] = useState<string>("WAITING");
   const [ingredientDataMap, setIngredientDataMap] = useState<Record<string, any>>({});
+  const [isAcceptingOrders, setIsAcceptingOrders] = useState(true);
+
   const minOrder = MIN_ORDER_AMOUNTS[deliveryZone];
   const missingForMin = Math.max(0, Number((minOrder - itemsTotal).toFixed(2)));
 
@@ -87,6 +92,37 @@ export function CartDrawer() {
       }
     };
     fetchIngs();
+  }, []);
+
+  // Έλεγχος & Realtime ενημέρωση αν το κατάστημα δέχεται online παραγγελίες
+  useEffect(() => {
+    const loadStoreStatus = async () => {
+      const { data } = await supabase
+        .from("restaurants")
+        .select("is_accepting_orders")
+        .eq("slug", "ola-katsarola")
+        .single();
+      if (data) setIsAcceptingOrders(data.is_accepting_orders !== false);
+    };
+
+    loadStoreStatus();
+
+    const statusChannel = supabase
+      .channel("store-accepting-status")
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "restaurants" },
+        (payload: any) => {
+          if (payload.new?.slug === "ola-katsarola") {
+            setIsAcceptingOrders(payload.new.is_accepting_orders !== false);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(statusChannel);
+    };
   }, []);
 
   useEffect(() => {
@@ -149,8 +185,12 @@ export function CartDrawer() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isAcceptingOrders) {
+      toast.error(t('storeClosedTitle'));
+      return;
+    }
     if (missingForMin > 0) {
-       toast.error(`${t('minOrderWarn')} ${formatPrice(minOrder)}`);
+      toast.error(`${t('minOrderWarn')} ${formatPrice(minOrder)}`);
       return;
     }
     if (name.trim().length < 3) { toast.error(t('errName')); return; }
@@ -245,6 +285,16 @@ export function CartDrawer() {
     return "pending";
   };
 
+  const storeClosedBanner = !isAcceptingOrders ? (
+    <div className="mb-3 rounded-xl border border-red-300/70 bg-red-50 px-3.5 py-2.5 text-xs text-red-900">
+      <p className="font-bold">{t('storeClosedTitle')}</p>
+      <p className="mt-0.5 leading-snug">
+        {t('storeClosedDesc')}{" "}
+        <a href="tel:2321054111" className="font-bold underline">23210 54111</a>.
+      </p>
+    </div>
+  ) : null;
+
   return (
     <>
       <AnimatePresence>
@@ -302,7 +352,7 @@ export function CartDrawer() {
                                 {l.note && <p className="mt-1 text-xs text-muted-foreground italic">"{l.note}"</p>}
                                 <p className="mt-1 text-sm font-medium text-muted-foreground">{formatPrice(l.price * l.qty)}</p>
                               </button>
-                              
+
                               <div className="flex shrink-0 items-center gap-2">
                                 <div className="flex h-10 items-center rounded-full border border-border">
                                   <button aria-label="Μείωση" onClick={() => setQty(l.key, l.qty - 1)} className="flex h-10 w-9 items-center justify-center"><Minus className="h-4 w-4" /></button>
@@ -318,8 +368,9 @@ export function CartDrawer() {
                     )}
                   </div>
                   <div className="shrink-0 border-t border-border p-5 bg-background">
+                    {storeClosedBanner}
                     <div className="mb-4 flex justify-between text-lg font-bold"><span>{t('itemsTotal')}</span><span>{formatPrice(itemsTotal)}</span></div>
-                    <motion.button whileTap={{ scale: 0.97 }} disabled={lines.length === 0} onClick={() => setStep("checkout")} className="flex h-14 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-40 transition-colors hover:bg-primary/90 shadow-soft">
+                    <motion.button whileTap={{ scale: 0.97 }} disabled={lines.length === 0 || !isAcceptingOrders} onClick={() => setStep("checkout")} className="flex h-14 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-40 disabled:cursor-not-allowed transition-colors hover:bg-primary/90 shadow-soft">
                       {t('continue')}
                     </motion.button>
                   </div>
@@ -343,15 +394,15 @@ export function CartDrawer() {
                       <span className="mb-2 flex justify-between text-sm font-medium"><span>{t('comments')}</span><span className="text-muted-foreground text-xs">{comments.length}/50</span></span>
                       <input value={comments} onChange={(e) => setComments(e.target.value)} maxLength={50} placeholder={t('commentsPh')} className="h-12 w-full rounded-xl border border-input bg-card px-4 outline-none focus:ring-2 focus:ring-ring" />
                     </label>
-                    
+
                     <div className="pt-2">
                       <span className="mb-2 block text-sm font-medium">{t('deliveryZone')}</span>
                       <div className="grid grid-cols-2 gap-2">
                         {([["inner", t('inner'), formatPrice(DELIVERY_FEES.inner), MapPin], ["outer", t('outer'), formatPrice(DELIVERY_FEES.outer), Car]] as const).map(([v, label, priceLabel, Icon]) => (
-                          <button 
-                            type="button" 
-                            key={v} 
-                            onClick={() => setDeliveryZone(v as any)} 
+                          <button
+                            type="button"
+                            key={v}
+                            onClick={() => setDeliveryZone(v as any)}
                             className={`flex flex-col items-center justify-center gap-1 rounded-xl p-3 text-sm transition-all ${deliveryZone === v ? "bg-ink text-ink-foreground shadow-md ring-2 ring-ink/20" : "bg-card text-muted-foreground hover:bg-border/50 border border-border"}`}
                           >
                             <div className="flex items-center gap-2 font-semibold"><Icon className="h-4 w-4" /> {label}</div>
@@ -416,6 +467,8 @@ export function CartDrawer() {
                       <div className="mt-1 flex justify-between text-lg font-bold pt-2 border-t border-border/50"><span>{t('total')}</span><span className="text-primary">{formatPrice(total)}</span></div>
                     </div>
 
+                    {storeClosedBanner}
+
                     {missingForMin > 0 && (
                       <div className="mb-3 rounded-xl border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
                         {t('minOrderWarn')} <strong>{formatPrice(minOrder)}</strong> ({t('minOrderAdd')} {formatPrice(missingForMin)}).
@@ -432,7 +485,7 @@ export function CartDrawer() {
                         {t('termsPre')} <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">{t('termsLink')}</a> {t('and')} <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">{t('privacyLink')}</a>.
                       </span>
                     </label>
-                    <button disabled={isSubmitting || !acceptedTerms || missingForMin > 0} type="submit" className="flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors hover:bg-primary/90">
+                    <button disabled={isSubmitting || !acceptedTerms || missingForMin > 0 || !isAcceptingOrders} type="submit" className="flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors hover:bg-primary/90">
                       {isSubmitting ? <Loader2 className="h-6 w-6 animate-spin" /> : (payment === "card" ? t('submitViva') : t('submitOrder'))}
                     </button>
                   </div>
@@ -482,10 +535,10 @@ export function CartDrawer() {
 
                       <div className="mt-10 rounded-2xl bg-primary/5 border border-primary/10 p-5 text-center shadow-sm">
                         <p className="text-sm font-bold text-ink mb-3">{t('reviewCta')}</p>
-                        <a 
-                          href={GOOGLE_REVIEW_LINK} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
+                        <a
+                          href={GOOGLE_REVIEW_LINK}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="inline-flex h-10 items-center justify-center rounded-full bg-white px-5 text-xs font-bold text-primary shadow-sm hover:bg-muted transition-colors border border-border"
                         >
                           <Star className="h-3.5 w-3.5 mr-1.5 fill-primary" /> {t('reviewBtn')}

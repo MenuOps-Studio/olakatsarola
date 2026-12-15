@@ -16,7 +16,7 @@ import { I18nProvider, useI18n } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 import { ComingSoon } from "@/components/ComingSoon";
 
-const IS_COMING_SOON = import.meta.env.VITE_COMING_SOON === "true";
+const IS_COMING_SOON = import.meta.env["VITE_COMING_SOON"] === "true";
 
 function NotFoundComponent() {
   if (IS_COMING_SOON) {
