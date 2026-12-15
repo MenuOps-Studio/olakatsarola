@@ -14,9 +14,15 @@ import { Toaster } from "@/components/ui/sonner";
 import { LiveTracker } from "@/components/LiveTracker";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
+import { ComingSoon } from "@/components/ComingSoon";
 
+const IS_COMING_SOON = import.meta.env.VITE_COMING_SOON === "true";
 
 function NotFoundComponent() {
+  if (IS_COMING_SOON) {
+    return <ComingSoon />;
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -190,8 +196,12 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const hideLiveTracker =
-  location.pathname.startsWith("/success") ||
-  location.pathname.startsWith("/payment-failed");
+    location.pathname.startsWith("/success") ||
+    location.pathname.startsWith("/payment-failed");
+
+  if (IS_COMING_SOON) {
+    return <ComingSoon />;
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
