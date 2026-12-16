@@ -123,7 +123,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Όλα Κατσαρόλα | Παραδοσιακό Μαγειρείο & Delivery στις Σέρρες" },
       { name: "description", content: "Σπιτικά μαγειρευτά φαγητά, φρέσκα θαλασσινά, σούπες και ψητά στις Σέρρες. Παραγγείλετε online με γρήγορο delivery ή περάστε από Εθνικής Αντίστασης 33." },
-      { property: "og:title", content: "Όλα Κατσαρόλα | Παραδοσιακό Μαγειρείο & Delivery στις Σέρρες" },
+      { property: "og:title", content: "Όλα Κατσαρόλα | Μαγειρευτά & Delivery στις Σέρρες" },
       { property: "og:description", content: "Καθημερινά φρέσκα ελληνικά μαγειρευτά στις Σέρρες. Online παραγγελία & delivery στην πόρτα σας." },
       { property: "og:url", content: "https://olakatsarola.gr/" },
     ],

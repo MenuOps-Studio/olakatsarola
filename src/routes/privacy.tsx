@@ -12,8 +12,7 @@ export const Route = createFileRoute("/privacy")({
           "Πολιτική απορρήτου και προστασία προσωπικών δεδομένων (GDPR) του Όλα Κατσαρόλα.",
       },
     ],
-    links: [{ rel: "canonical", href: "[https://olakatsarola.gr/privacy](https://olakatsarola.gr/privacy)" }],
-  }),
+links: [{ rel: "canonical", href: "https://olakatsarola.gr/privacy" }],  }),
   component: PrivacyPage,
 });
 
