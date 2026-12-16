@@ -57,8 +57,18 @@ function Home() {
   return (
     <>
       <section className="relative isolate flex min-h-[88vh] items-end overflow-hidden">
-        <img src={heroDesktop} alt="Παραδοσιακά ελληνικά μαγειρευτά φαγητά στις Σέρρες" width={1600} height={1008} className="absolute inset-0 -z-10 h-full w-full object-cover hidden md:block" />
-        <img src={heroMobile} alt="Παραδοσιακά ελληνικά μαγειρευτά φαγητά στις Σέρρες" width={800} height={1200} className="absolute inset-0 -z-10 h-full w-full object-cover md:hidden" />
+        <picture className="absolute inset-0 -z-10 h-full w-full">
+          <source media="(min-width: 768px)" srcSet={heroDesktop} />
+          <img
+            src={heroMobile}
+            alt="Παραδοσιακά ελληνικά μαγειρευτά φαγητά στις Σέρρες - Όλα Κατσαρόλα"
+            width={1600}
+            height={1008}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </picture>
         <div className="hero-overlay absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-32 md:pb-24">
           <motion.p {...fade} className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-ink-foreground/80">
@@ -111,9 +121,13 @@ function Home() {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Όλα Κατσαρόλα | Το Καλύτερο Μαγειρευτό Φαγητό στις Σέρρες" },
-      { name: "description", content: "Καθημερινά φρέσκα μαγειρευτά, ψητά της ώρας και δροσερές σαλάτες." },
+      { title: "Όλα Κατσαρόλα | Παραδοσιακό Μαγειρείο & Delivery στις Σέρρες" },
+      { name: "description", content: "Σπιτικά μαγειρευτά φαγητά, φρέσκα θαλασσινά, σούπες και ψητά στις Σέρρες. Παραγγείλετε online με γρήγορο delivery ή περάστε από Εθνικής Αντίστασης 33." },
+      { property: "og:title", content: "Όλα Κατσαρόλα | Παραδοσιακό Μαγειρείο & Delivery στις Σέρρες" },
+      { property: "og:description", content: "Καθημερινά φρέσκα ελληνικά μαγειρευτά στις Σέρρες. Online παραγγελία & delivery στην πόρτα σας." },
+      { property: "og:url", content: "https://olakatsarola.gr/" },
     ],
+    links: [{ rel: "canonical", href: "https://olakatsarola.gr/" }],
   }),
   component: Home,
 });

@@ -59,17 +59,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 function RootShell({ children }: { children: ReactNode }) {
   // To Απόλυτο Local SEO Schema (JSON-LD)
-  const schemaOrg = {
+ const schemaOrg = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "name": "Όλα Κατσαρόλα | Μαγειρευτά στις Σέρρες",
-    "image": "https://olakatsarola.gr/og-image.jpg", 
-    "description": "Το καλύτερο μαγειρείο στις Σέρρες. Παραδοσιακά Ελληνικά μαγειρευτά, ψητά και φρέσκα θαλασσινά, διαθέσιμα για dine-in, πακέτο και online παραγγελία (delivery).",
-    "@id": "https://olakatsarola.gr",
+    "name": "Όλα Κατσαρόλα",
+    "alternateName": "ΟΛΑ ΚΑΤΣΑΡΟΛΑ Μαγειρείο Σέρρες",
+    "image": "https://olakatsarola.gr/og-image.jpg",
+    "logo": "https://olakatsarola.gr/favicon.png",
+    "description": "Παραδοσιακό ελληνικό μαγειρείο στις Σέρρες. Καθημερινά φρέσκα μαγειρευτά, ψητά, σούπες και θαλασσινά για dine-in, take-away και online παραγγελία delivery.",
+    "@id": "https://olakatsarola.gr/#restaurant",
     "url": "https://olakatsarola.gr",
-    "telephone": "+30 2321 054111",
+    "telephone": "+302321054111",
     "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "paymentAccepted": "Cash, Credit Card",
+    "acceptsReservations": false,
     "servesCuisine": ["Ελληνική Κουζίνα", "Μαγειρευτά", "Μεσογειακή"],
+    "areaServed": {
+      "@type": "City",
+      "name": "Σέρρες"
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Εθνικής Αντίστασης 33",
@@ -83,7 +92,12 @@ function RootShell({ children }: { children: ReactNode }) {
       "longitude": 23.548
     },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "17:00" }
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "11:00",
+        "closes": "17:00"
+      }
     ],
     "sameAs": [
       "https://www.facebook.com/olakatsarola2019?locale=el_GR",
@@ -92,6 +106,18 @@ function RootShell({ children }: { children: ReactNode }) {
     "hasMenu": {
       "@type": "Menu",
       "url": "https://olakatsarola.gr/menu"
+    },
+    "potentialAction": {
+      "@type": "OrderAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://olakatsarola.gr/menu",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      },
+      "deliveryMethod": ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"]
     }
   };
 
@@ -225,17 +251,19 @@ function RootComponent() {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
-      { charSet: "utf-8" }, 
-      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0" },
-      { title: "Όλα Κατσαρόλα | Μαγειρευτό Φαγητό Delivery Σέρρες" },
-      { name: "description", content: "Παραδοσιακό Ελληνικό μαγειρείο στις Σέρρες. Απολαύστε σπιτικά μαγειρευτά, ολόφρεσκα θαλασσινά και ψητά στο χώρο μας, take-away ή με delivery." },
-      { name: "keywords", content: "μαγειρευτα σερρες, φαγητο σερρες, εστιατοριο σερρες, delivery φαγητου σερρες, ολα κατσαρολα, σουπες σερρες, ola katsarola serres" },
-      // Open Graph για Social Media (Facebook, Viber)
-      { property: "og:title", content: "Όλα Κατσαρόλα | Μαγειρευτό Φαγητό Delivery Σέρρες" },
-      { property: "og:description", content: "Παραδοσιακό Ελληνικό μαγειρείο στις Σέρρες. Απολαύστε σπιτικά μαγειρευτά με delivery στην πόρτα σας." },
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#141416" },
+      { title: "Όλα Κατσαρόλα | Μαγειρευτό Φαγητό & Delivery Σέρρες" },
+      { name: "description", content: "Παραδοσιακό ελληνικό μαγειρείο στις Σέρρες. Σπιτικά μαγειρευτά, φρέσκα θαλασσινά, σούπες και ψητά για dine-in, πακέτο ή online παραγγελία delivery." },
+      { property: "og:site_name", content: "Όλα Κατσαρόλα" },
+      { property: "og:locale", content: "el_GR" },
       { property: "og:type", content: "restaurant" },
-      { property: "og:url", content: "https://olakatsarola.gr" },
-      // To og:image το προσθέτεις αργότερα αν θες.
+      { property: "og:image", content: "https://olakatsarola.gr/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://olakatsarola.gr/og-image.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },
@@ -244,9 +272,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Noto+Serif+Display:wght@500;700&display=swap" },
       { rel: "stylesheet", href: appCss },
-      { rel: "canonical", href: "https://olakatsarola.gr" },
     ],
   }),
+  
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

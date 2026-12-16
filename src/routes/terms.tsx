@@ -12,6 +12,7 @@ export const Route = createFileRoute("/terms")({
           "Όροι χρήσης, στοιχεία επιχείρησης, αλλεργιογόνα και πολιτική παράδοσης του Όλα Κατσαρόλα.",
       },
     ],
+    links: [{ rel: "canonical", href: "[https://olakatsarola.gr/terms](https://olakatsarola.gr/terms)" }],
   }),
   component: TermsPage,
 });

@@ -21,10 +21,7 @@ export const Route = createFileRoute("/success")({
   head: () => ({
     meta: [
       { title: "Επιτυχής Πληρωμή | Όλα Κατσαρόλα Σέρρες" },
-      {
-        name: "description",
-        content: "Η πληρωμή και η παραγγελία σας ολοκληρώθηκαν επιτυχώς.",
-      },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: SuccessPage,

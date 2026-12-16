@@ -13,13 +13,14 @@ export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
       { title: "Κατάλογος & Online Παραγγελία | Όλα Κατσαρόλα Σέρρες" },
-      {
-        name: "description",
-        content:
-          "Ανακαλύψτε το μενού του Όλα Κατσαρόλα στις Σέρρες. Λαχταριστά μαγειρευτά, ψητά, θαλασσινά και ορεκτικά. Κάντε την online παραγγελία σας εύκολα και γρήγορα!",
-      },
+      { name: "description", content: "Δείτε τον σημερινό κατάλογο του Όλα Κατσαρόλα στις Σέρρες: μαγειρευτά, όσπρια, σούπες, κρεατικά και θαλασσινά. Κάντε online παραγγελία delivery εύκολα." },
+      { property: "og:title", content: "Μενού & Online Παραγγελία | Όλα Κατσαρόλα Σέρρες" },
+      { property: "og:description", content: "Δείτε όλα τα σημερινά μαγειρευτά και παραγγείλετε online με delivery στις Σέρρες." },
+      { property: "og:url", content: "https://olakatsarola.gr/menu" },
     ],
+    links: [{ rel: "canonical", href: "https://olakatsarola.gr/menu" }],
   }),
+
   component: MenuPage,
 });
 
@@ -238,11 +239,12 @@ function MenuPage() {
     if (categories.length > 0 && !hashHandled.current) {
       const hash = window.location.hash;
       const hashId = hash ? decodeURIComponent(hash.replace("#", "")) : "";
+      const firstCat = categories[0];
 
       if (hashId && categories.some((c) => c.id === hashId)) {
         setTimeout(() => go(hashId), 120);
-      } else if (categories[0]) {
-        setActive((prev) => prev || categories[0].id);
+      } else if (firstCat) {
+        setActive((prev) => prev || firstCat.id);
       }
       hashHandled.current = true;
     }
@@ -258,6 +260,10 @@ function MenuPage() {
       rafId = null;
       if (isClickScrolling.current) return;
 
+      const firstCat = categories[0];
+      const lastCat = categories[categories.length - 1];
+      if (!firstCat || !lastCat) return;
+
       const triggerLine = getStickyOffset() + 24;
 
       // Αν ο χρήστης έφτασε στο τέλος της σελίδας, ενεργοποιεί την τελευταία κατηγορία
@@ -265,13 +271,12 @@ function MenuPage() {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 24;
       if (atBottom) {
-        const lastId = categories[categories.length - 1].id;
-        setActive((prev) => (prev !== lastId ? lastId : prev));
+        setActive((prev) => (prev !== lastCat.id ? lastCat.id : prev));
         return;
       }
 
       // Βρίσκει την τελευταία κατηγορία της οποίας η κορυφή πέρασε το triggerLine
-      let currentId = categories[0].id;
+      let currentId = firstCat.id;
       for (const c of categories) {
         const el = document.getElementById(c.id);
         if (!el) continue;

@@ -73,16 +73,21 @@ export function SiteFooter() {
             alt="Όλα Κατσαρόλα Λογότυπο"
             className="h-15 w-auto opacity-90 brightness-0 invert"
           />
-          <p className="mt-4 max-w-xs text-sm opacity-80">
+          <address className="mt-4 max-w-xs text-sm not-italic opacity-80">
             {t.desc1}
             <br />
             {t.desc2}
             <br />
-            {t.desc3}
-          </p>
+            <a
+              href="tel:+302321054111"
+              className="transition-colors hover:text-primary"
+            >
+              {t.desc3}
+            </a>
+          </address>
         </div>
 
-        <nav className="flex flex-col gap-2 text-sm">
+        <nav aria-label={t.nav} className="flex flex-col gap-2 text-sm">
           <p className="mb-1 text-xs font-bold uppercase tracking-widest opacity-50">
             {t.nav}
           </p>
@@ -128,7 +133,7 @@ export function SiteFooter() {
             <a
               href="https://www.facebook.com/olakatsarola2019?locale=el_GR"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               title="Επισκεφθείτε τη σελίδα μας στο Facebook"
               aria-label="Facebook Σελίδα Όλα Κατσαρόλα"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-foreground/20 transition-colors hover:border-primary hover:bg-primary"
@@ -138,7 +143,7 @@ export function SiteFooter() {
             <a
               href="https://www.instagram.com/ola_katsarola/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               title="Επισκεφθείτε τη σελίδα μας στο Instagram"
               aria-label="Instagram Σελίδα Όλα Κατσαρόλα"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-foreground/20 transition-colors hover:border-primary hover:bg-primary"
@@ -196,7 +201,7 @@ export function SiteFooter() {
       <div className="border-t border-ink-foreground/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs sm:flex-row">
           <p className="opacity-60">
-            © {new Date().getFullYear()} ΟΛΑ ΚΑΤΣΑΡΟΛΑ 
+            © {new Date().getFullYear()} ΟΛΑ ΚΑΤΣΑΡΟΛΑ
           </p>
           <div className="flex items-center gap-4 opacity-75">
             <Link

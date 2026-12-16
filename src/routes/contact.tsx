@@ -5,11 +5,13 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Επικοινωνία · ΟΛΑ ΚΑΤΣΑΡΟΛΑ" },
-      { name: "description", content: "Εθνικής Αντίστασης 33, Σέρρες. Τηλ. 2321054111. Ωράριο Δευτέρα–Σάββατο 11:00 π.μ. – 5:00 μ.μ." },
-      { property: "og:title", content: "Επικοινωνία · ΟΛΑ ΚΑΤΣΑΡΟΛΑ" },
-      { property: "og:description", content: "Βρείτε μας στις Σέρρες — τηλέφωνα, διεύθυνση και ωράριο." },
+      { title: "Επικοινωνία, Διεύθυνση & Ωράριο | Όλα Κατσαρόλα Σέρρες" },
+      { name: "description", content: "Εθνικής Αντίστασης 33, Σέρρες 62100. Τηλέφωνο: 23210 54111. Ωράριο λειτουργίας & delivery: Δευτέρα έως Σάββατο, 11:00 – 17:00." },
+      { property: "og:title", content: "Επικοινωνία | Όλα Κατσαρόλα Σέρρες" },
+      { property: "og:description", content: "Βρείτε μας στην Εθνικής Αντίστασης 33, Σέρρες. Τηλ. 23210 54111." },
+      { property: "og:url", content: "https://olakatsarola.gr/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://olakatsarola.gr/contact" }],
   }),
   component: Contact,
 });
