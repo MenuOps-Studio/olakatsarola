@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import { useI18n } from "@/lib/i18n";
 
 type Step = "cart" | "checkout" | "redirect" | "tracking";
+type StoreStatus = "OPEN" | "PAUSED" | "CLOSED";
 
 const GOOGLE_REVIEW_LINK = "https://g.page/r/CQGjOh_2adN8EBM/review";
 
@@ -27,7 +28,8 @@ const drawerTranslations = {
     deliveryZone: "Περιοχή Παράδοσης", inner: "Εντός Σερρών", outer: "Εκτός Σερρών (Περίχωρα)", itemsTotal: "Αξία Προϊόντων", deliveryCost: "Κόστος Διανομής",
     disclaimer: "Παρακαλούμε επιλέξτε τη σωστή ζώνη. Το τελικό κόστος διανομής ενδέχεται να αναπροσαρμοστεί από το κατάστημα βάσει της ακριβούς διεύθυνσης παράδοσης.",
     reviewCta: "Πες μας τη γνώμη σου", reviewBtn: "Αξιολόγηση στο Google", minOrderWarn: "Ελάχιστη παραγγελία για αυτή τη ζώνη:", minOrderAdd: "Προσθέστε ακόμη", allergens: "Αλλεργιογόνα: Για πληροφορίες σχετικά με αλλεργιογόνα καλέστε μας στο 23210 54111 πριν την παραγγελία.",
-    storeClosedTitle: "Οι online παραγγελίες είναι προσωρινά κλειστές.", storeClosedDesc: "Για πληροφορίες ή τηλεφωνική παραγγελία καλέστε στο"
+    storePausedTitle: "Προσωρινή παύση online παραγγελιών", storePausedDesc: "Λόγω αυξημένου φόρτου, δεν δεχόμαστε online παραγγελίες αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο ή καλέστε στο",
+    storeClosedTitle: "Το κατάστημα είναι κλειστό", storeClosedDesc: "Ωράριο λειτουργίας: Δευτέρα–Σάββατο 11:00–17:00. Για πληροφορίες καλέστε στο"
   },
 
   en: {
@@ -40,7 +42,8 @@ const drawerTranslations = {
     disclaimer: "Please select the correct zone. The final delivery fee may be adjusted by the store based on the exact delivery address.",
     reviewCta: "Tell us your opinion", reviewBtn: "Review us on Google",
     minOrderWarn: "Minimum order for this zone:", minOrderAdd: "Add", allergens: "Allergens: For allergen information please call us at 23210 54111 before ordering.",
-    storeClosedTitle: "Online orders are temporarily paused.", storeClosedDesc: "For information or phone orders, please call"
+    storePausedTitle: "Online orders are temporarily paused", storePausedDesc: "Due to high demand, online ordering is temporarily unavailable. Please try again shortly or call",
+    storeClosedTitle: "The store is currently closed", storeClosedDesc: "Opening hours: Mon–Sat 11:00–17:00. For info please call"
   },
 
   bg: {
@@ -52,7 +55,8 @@ const drawerTranslations = {
     deliveryZone: "Район за доставка", inner: "В рамките на Серес", outer: "Извън Серес", itemsTotal: "Стойност на артикулите", deliveryCost: "Такса за доставка",
     disclaimer: "Моля, изберете правилната зона. Окончателната такса за доставка може да бъде коригирана от магазина въз основа на точния адрес.",
     reviewCta: "Споделете вашето мнение", reviewBtn: "Оценете ни в Google", minOrderWarn: "Минимална поръчка за тази зона:", minOrderAdd: "Добавете още", allergens: "Алергени: За информация относно алергени, обадете ни се на 23210 54111 преди поръчка.",
-    storeClosedTitle: "Онлайн поръчките са временно преустановени.", storeClosedDesc: "За информация или поръчка по телефона, обадете се на"
+    storePausedTitle: "Онлайн поръчките са временно на пауза", storePausedDesc: "Поради натовареност временно не приемаме онлайн поръчки. Опитайте по-късно или се обадете на",
+    storeClosedTitle: "Магазинът е затворен", storeClosedDesc: "Работно време: Пон–Съб 11:00–17:00. За информация се обадете на"
   }
 };
 
@@ -77,8 +81,9 @@ export function CartDrawer() {
   const [trackingDisplayNum, setTrackingDisplayNum] = useState<number | null>(null);
   const [orderStatus, setOrderStatus] = useState<string>("WAITING");
   const [ingredientDataMap, setIngredientDataMap] = useState<Record<string, any>>({});
-  const [isAcceptingOrders, setIsAcceptingOrders] = useState(true);
+  const [storeStatus, setStoreStatus] = useState<StoreStatus>("OPEN");
 
+  const isAcceptingOrders = storeStatus === "OPEN";
   const minOrder = MIN_ORDER_AMOUNTS[deliveryZone];
   const missingForMin = Math.max(0, Number((minOrder - itemsTotal).toFixed(2)));
 
@@ -94,15 +99,22 @@ export function CartDrawer() {
     fetchIngs();
   }, []);
 
-  // Έλεγχος & Realtime ενημέρωση αν το κατάστημα δέχεται online παραγγελίες
+  // Έλεγχος & Realtime ενημέρωση κατάστασης καταστήματος (OPEN / PAUSED / CLOSED)
   useEffect(() => {
+    const resolveStatus = (row: any): StoreStatus => {
+      if (row?.store_status === "OPEN" || row?.store_status === "PAUSED" || row?.store_status === "CLOSED") {
+        return row.store_status;
+      }
+      return row?.is_accepting_orders === false ? "CLOSED" : "OPEN";
+    };
+
     const loadStoreStatus = async () => {
       const { data } = await supabase
         .from("restaurants")
-        .select("is_accepting_orders")
+        .select("store_status, is_accepting_orders")
         .eq("slug", "ola-katsarola")
         .single();
-      if (data) setIsAcceptingOrders(data.is_accepting_orders !== false);
+      if (data) setStoreStatus(resolveStatus(data));
     };
 
     loadStoreStatus();
@@ -114,7 +126,7 @@ export function CartDrawer() {
         { event: "UPDATE", schema: "public", table: "restaurants" },
         (payload: any) => {
           if (payload.new?.slug === "ola-katsarola") {
-            setIsAcceptingOrders(payload.new.is_accepting_orders !== false);
+            setStoreStatus(resolveStatus(payload.new));
           }
         }
       )
@@ -186,7 +198,7 @@ export function CartDrawer() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isAcceptingOrders) {
-      toast.error(t('storeClosedTitle'));
+      toast.error(storeStatus === "PAUSED" ? t('storePausedTitle') : t('storeClosedTitle'));
       return;
     }
     if (missingForMin > 0) {
@@ -285,7 +297,15 @@ export function CartDrawer() {
     return "pending";
   };
 
-  const storeClosedBanner = !isAcceptingOrders ? (
+  const storeStatusBanner = storeStatus === "PAUSED" ? (
+    <div className="mb-3 rounded-xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-950">
+      <p className="font-bold">{t('storePausedTitle')}</p>
+      <p className="mt-0.5 leading-snug">
+        {t('storePausedDesc')}{" "}
+        <a href="tel:2321054111" className="font-bold underline">23210 54111</a>.
+      </p>
+    </div>
+  ) : storeStatus === "CLOSED" ? (
     <div className="mb-3 rounded-xl border border-red-300/70 bg-red-50 px-3.5 py-2.5 text-xs text-red-900">
       <p className="font-bold">{t('storeClosedTitle')}</p>
       <p className="mt-0.5 leading-snug">
@@ -368,7 +388,7 @@ export function CartDrawer() {
                     )}
                   </div>
                   <div className="shrink-0 border-t border-border p-5 bg-background">
-                    {storeClosedBanner}
+                    {storeStatusBanner}
                     <div className="mb-4 flex justify-between text-lg font-bold"><span>{t('itemsTotal')}</span><span>{formatPrice(itemsTotal)}</span></div>
                     <motion.button whileTap={{ scale: 0.97 }} disabled={lines.length === 0 || !isAcceptingOrders} onClick={() => setStep("checkout")} className="flex h-14 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-40 disabled:cursor-not-allowed transition-colors hover:bg-primary/90 shadow-soft">
                       {t('continue')}
@@ -467,7 +487,7 @@ export function CartDrawer() {
                       <div className="mt-1 flex justify-between text-lg font-bold pt-2 border-t border-border/50"><span>{t('total')}</span><span className="text-primary">{formatPrice(total)}</span></div>
                     </div>
 
-                    {storeClosedBanner}
+                    {storeStatusBanner}
 
                     {missingForMin > 0 && (
                       <div className="mb-3 rounded-xl border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
