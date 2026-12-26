@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { X, ArrowDown, Camera } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { CateringBanner } from "@/components/CateringBanner";
 
 const imageModules = import.meta.glob<{ default: string }>('@/assets/gallery/*.{jpeg,jpg,png,webp}', { eager: true });
 
@@ -61,6 +62,9 @@ function GalleryPage() {
             onSelectImg={setSelectedImg}
           />
         ))}
+        <div className="flex h-full w-full snap-start snap-always items-center justify-center p-6">
+          <CateringBanner variant="compact" />
+        </div>
       </div>
 
       {/* 💻 ΜΟΝΟ ΓΙΑ ΥΠΟΛΟΓΙΣΤΕΣ (Pinterest Masonry Layout - Χωρίς scroll lag) */}
@@ -94,6 +98,9 @@ function GalleryPage() {
               <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10 pointer-events-none" />
             </motion.div>
           ))}
+        </div>
+        <div className="mx-auto mt-14 max-w-6xl">
+          <CateringBanner variant="compact" />
         </div>
       </div>
 

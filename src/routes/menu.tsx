@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { CategoryCarousel } from "@/components/CategoryCarousel";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
+import { CateringBanner } from "@/components/CateringBanner";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -562,6 +563,9 @@ function MenuPage() {
                 </section>
               );
             })}
+            <div className="pt-4">
+              <CateringBanner variant="compact" />
+            </div>
           </div>
         </>
       )}

@@ -14,6 +14,7 @@ export function SiteFooter() {
       nav: "Πλοήγηση",
       home: "Αρχική",
       menu: "Μενού",
+      catering: "Catering",
       gallery: "Γκαλερί",
       contact: "Επικοινωνία",
       follow: "Ακολουθήστε μας",
@@ -28,6 +29,7 @@ export function SiteFooter() {
       nav: "Navigation",
       home: "Home",
       menu: "Menu",
+      catering: "Catering",
       gallery: "Gallery",
       contact: "Contact",
       follow: "Follow us",
@@ -42,6 +44,7 @@ export function SiteFooter() {
       nav: "Навигация",
       home: "Начало",
       menu: "Меню",
+      catering: "Кетъринг",
       gallery: "Галерия",
       contact: "Контакти",
       follow: "Следвайте ни",
@@ -56,6 +59,7 @@ export function SiteFooter() {
     nav: "Πλοήγηση",
     home: "Αρχική",
     menu: "Μενού",
+    catering: "Catering",
     gallery: "Γκαλερί",
     contact: "Επικοινωνία",
     follow: "Ακολουθήστε μας",
@@ -106,6 +110,14 @@ export function SiteFooter() {
             className="opacity-80 transition-colors hover:text-primary hover:opacity-100"
           >
             {t.menu}
+          </Link>
+          <Link
+            to="/catering"
+            title="Υπηρεσίες Catering"
+            aria-label="Μετάβαση στις Υπηρεσίες Catering"
+            className="opacity-80 transition-colors hover:text-primary hover:opacity-100"
+          >
+            {t.catering}
           </Link>
           <Link
             to="/gallery"

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { CateringBanner } from "@/components/CateringBanner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -125,6 +126,9 @@ function Contact() {
             className="h-full min-h-[360px] w-full"
             loading="lazy"
           />
+        </div>
+        <div className="mt-10">
+          <CateringBanner variant="compact" />
         </div>
       </div>
     </div>
